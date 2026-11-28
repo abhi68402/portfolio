@@ -130,6 +130,18 @@ src/
 
 ---
 
+## Contact form
+
+The form posts to `/api/contact` (`api/contact.js`, a Vercel serverless function that sends through [Resend](https://resend.com)). If the function is not configured (503), missing (local `npm run dev`) or fails, the page falls back to FormSubmit, and shows a mailto link only if both fail.
+
+1. Sign up at resend.com and create an API key (**API Keys**).
+2. In Vercel: **Project → Settings → Environment Variables**, add for **Production** `RESEND_API_KEY` (the key) and `CONTACT_TO_EMAIL` (where messages should arrive). Redeploy.
+3. Out of the box mail is sent from `onboarding@resend.dev`, which Resend only delivers to the email you signed up with. To deliver anywhere, verify a domain: Resend → **Domains → Add Domain** (`abhinavdev.site`), add the DNS records it shows at your DNS host, wait for "Verified", then add `CONTACT_FROM` = `Portfolio <hello@abhinavdev.site>` in Vercel and redeploy.
+
+See `.env.example`. Never commit real keys. To try the function locally use `vercel dev` with a git-ignored `.env.local`.
+
+---
+
 ## 5. Quality notes
 
 - Everything a recruiter needs is plain, high-contrast text on solid paper; the doodles are decoration in the margins.

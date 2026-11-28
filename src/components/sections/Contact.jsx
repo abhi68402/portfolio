@@ -6,10 +6,11 @@ import MarginNote from "../notebook/MarginNote";
 
 // LOG ENTRY 07 · Radio. Direct links on the left (fastest for recruiters),
 // a message form on the right. Sending folds the note into a paper plane.
-// The form sends straight from the page (no email app): through Formspree if
-// profile.formspreeId is set in content.js, otherwise through FormSubmit,
-// which forwards it to profile.email. FormSubmit needs a one-time activation:
-// the first message triggers an "Activate form" email to that inbox.
+// The form sends straight from the page (no email app): first through our own
+// Vercel function /api/contact (Resend, see README "Contact form"), and if that
+// is missing, not configured or failing, through Formspree (profile.formspreeId)
+// or FormSubmit, which forwards it to profile.email. FormSubmit needs a one-time
+// activation: the first message triggers an "Activate form" email to that inbox.
 export default function Contact() {
   return (
     <SectionFrame id="contact" title="Let's talk" kicker="Hiring, collaborating, or just want to argue about the best Star Wars film? The radio is on." doodle="comet">
@@ -82,6 +83,25 @@ function ChannelLink({ label, value, href, external, download, copy }) {
   );
 }
 
+// POST JSON with a timeout. Resolves with { ok, status, json } for any HTTP answer;
+// rejects on network errors and on timeout (AbortController).
+async function postJson(url, body, ms = 10000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body),
+      signal: ctrl.signal,
+    });
+    const json = await res.json().catch(() => ({}));
+    return { ok: res.ok, status: res.status, json };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function ContactForm() {
   const [state, setState] = useState("idle"); // idle | sending | sent | error
   const [plane, setPlane] = useState(0);
@@ -104,13 +124,14 @@ function ContactForm() {
 
     setState("sending");
     try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || json.success === "false" || json.success === false) throw new Error(json.message);
+      // 1) our own Resend-backed function (fast). 2) the third-party form as a safety net.
+      const viaApi = await postJson("/api/contact", data).catch(() => null);
+      if (!(viaApi && viaApi.ok && viaApi.json.ok === true)) {
+        // 400 means the function rejected the content itself: no point retrying elsewhere.
+        if (viaApi && viaApi.status === 400) throw new Error("invalid");
+        const res = await postJson(endpoint, payload);
+        if (!res.ok || res.json.success === "false" || res.json.success === false) throw new Error(res.json.message);
+      }
       form.reset();
       setState("sent");
       setPlane((p) => p + 1); // fold it into a paper plane and send it off
