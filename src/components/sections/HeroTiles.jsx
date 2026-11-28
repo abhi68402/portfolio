@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
-import { nowBuilding, stats } from "../../data/content";
-import { safeGet, safeSet } from "../../hooks/storage";
+import { nowBuilding, profile, stats } from "../../data/content";
 import useDeck from "../../hooks/useDeck";
-import Sketch from "../notebook/Sketch";
 import DeckNav from "../ui/DeckNav";
 
 // Three small toys under the hero: what I'm building now, real numbers from my projects,
-// and a wave button. Light fun; none of them hide any information.
+// and my local time (with a sun or moon riding across the sky).
 export default function HeroTiles() {
   const { cur, goTo, deckProps } = useDeck();
   return (
@@ -16,9 +14,9 @@ export default function HeroTiles() {
       <div {...deckProps("At a glance")} className="deck grid items-stretch gap-6 md:grid-cols-3">
         <NowBuilding />
         <ByTheNumbers />
-        <Wave />
+        <LocalTime />
       </div>
-      <DeckNav labels={["Now building", "By the numbers", "Wave"].map((l, i) => `Card ${i + 1}: ${l}`)} cur={cur} goTo={goTo} groupLabel="Go to card" />
+      <DeckNav labels={["Now building", "By the numbers", "My local time"].map((l, i) => `Card ${i + 1}: ${l}`)} cur={cur} goTo={goTo} groupLabel="Go to card" />
     </div>
   );
 }
@@ -80,27 +78,86 @@ function Counter({ to, run }) {
   return n.toLocaleString("en-IN");
 }
 
-function Wave() {
-  const [count, setCount] = useState(() => Number(safeGet("waves", 0)) || 0);
-  const [waving, setWaving] = useState(0);
-  const wave = () => {
-    setCount((c) => { safeSet("waves", String(c + 1)); return c + 1; });
-    setWaving((w) => w + 1);
-  };
-  const reply = count === 0 ? "Go on, say hi." : count < 3 ? "He waved back! (in spirit)" : count < 10 ? `That's ${count} waves. You're friends now.` : `${count} waves?! Just email him already 😄`;
+// "My local time": a little sky where the sun (or moon) rides an arc across
+// the day in my time zone, plus what I'm probably doing and how far ahead or
+// behind the visitor is. Updates every 30 seconds. Time zone: profile.timezone.
+const TZ = profile.timezone || "Asia/Kolkata";
+
+function nowIn(tz) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZoneName: "shortOffset" })
+      .formatToParts(new Date())
+      .map((p) => [p.type, p.value])
+  );
+  const h = Number(parts.hour), m = Number(parts.minute);
+  // offset like "GMT+5:30" -> minutes
+  const om = /GMT([+-]\d+)(?::(\d+))?/.exec(parts.timeZoneName || "");
+  const offset = om ? Number(om[1]) * 60 + Math.sign(Number(om[1]) || 1) * Number(om[2] || 0) : 330;
+  return { h, m, offset };
+}
+
+function mood(h) {
+  if (h >= 23 || h < 7) return "Probably asleep. I'll reply in the morning.";
+  if (h < 10) return "Morning coffee, inbox open.";
+  if (h < 18) return "At my desk, building things.";
+  return "Evening. Still tinkering on side projects.";
+}
+
+function gap(myOffset) {
+  const visitor = -new Date().getTimezoneOffset();
+  const d = myOffset - visitor;
+  if (d === 0) return "Same time zone as you.";
+  const a = Math.abs(d), hh = Math.floor(a / 60), mm = a % 60;
+  const span = `${hh ? `${hh}h` : ""}${hh && mm ? " " : ""}${mm ? `${mm}m` : ""}`;
+  return `I'm ${span} ${d > 0 ? "ahead of" : "behind"} you.`;
+}
+
+function LocalTime() {
+  const [t, setT] = useState(() => nowIn(TZ));
+  useEffect(() => {
+    const id = setInterval(() => setT(nowIn(TZ)), 30000);
+    return () => clearInterval(id);
+  }, []);
+
+  const mins = t.h * 60 + t.m;
+  const day = mins >= 360 && mins < 1080; // 6:00 to 18:00
+  // progress along the arc: day 6am->6pm, night 6pm->6am
+  const p = day ? (mins - 360) / 720 : ((mins - 1080 + 1440) % 1440) / 720;
+  const cx = 100 - 72 * Math.cos(p * Math.PI);
+  const cy = 62 - 48 * Math.sin(p * Math.PI);
+  const h12 = ((t.h + 11) % 12) + 1;
+  const time = `${h12}:${String(t.m).padStart(2, "0")}`;
+  const ampm = t.h < 12 ? "am" : "pm";
+
   return (
-    <article className="card deck-card tilt-r lift relative h-full overflow-hidden p-5">
-      <Sketch kind="comet" className="absolute -right-3 -top-3 h-20 w-20 text-blue/40" />
-      <p className="hud-label">Wave at Harshit</p>
-      <button
-        type="button"
-        onClick={wave}
-        aria-label="Wave at Harshit"
-        className="mt-3 grid h-20 w-20 place-items-center rounded-full border-2 border-ink bg-hl/60 text-4xl shadow-[3px_3px_0_var(--ink)] transition active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_var(--ink)]"
-      >
-        <span key={waving} className={waving ? "inline-block origin-[70%_70%] animate-[wave_0.9s_ease-in-out]" : "inline-block"}>👋</span>
-      </button>
-      <p className="mt-3 text-sm text-muted" aria-live="polite">{reply}</p>
+    <article className="card deck-card tilt-r lift tape relative flex h-full flex-col p-5">
+      <p className="hud-label">My local time</p>
+      <div className="relative mt-2">
+        <svg viewBox="0 0 200 68" className="h-auto w-full" aria-hidden="true">
+          {!day && [[30, 20], [58, 9], [92, 22], [128, 8], [160, 20], [180, 38], [16, 40], [112, 36]].map(([x, y], i) => (
+            <circle key={i} cx={x} cy={y} r={i % 3 ? 1.1 : 1.6} fill="var(--muted)" className="twinkle" style={{ animationDelay: `${i * 0.45}s` }} />
+          ))}
+          <path d="M28 62 A72 48 0 0 1 172 62" fill="none" stroke="var(--line-strong)" strokeWidth="1.5" strokeDasharray="4 5" />
+          <line x1="8" y1="62" x2="192" y2="62" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" />
+          {day ? (
+            <g>
+              <circle cx={cx} cy={cy} r="13" fill="var(--hl)" opacity="0.45" />
+              <circle cx={cx} cy={cy} r="8" fill="var(--hl)" stroke="var(--ink)" strokeWidth="1.5" />
+            </g>
+          ) : (
+            <g>
+              <circle cx={cx} cy={cy} r="8" fill="var(--card-2)" stroke="var(--ink)" strokeWidth="1.5" />
+              <circle cx={cx + 3.5} cy={cy - 2.5} r="6.5" fill="var(--card)" />
+            </g>
+          )}
+        </svg>
+      </div>
+      <p className="mt-1 flex items-baseline gap-2">
+        <span className="font-serif text-[1.75rem] font-semibold leading-none tabular">{time}</span>
+        <span className="font-mono text-sm text-muted">{ampm} · India (IST)</span>
+      </p>
+      <p className="mt-2 text-sm text-ink">{mood(t.h)}</p>
+      <p className="mt-auto pt-2 font-hand text-lg text-red">{gap(t.offset)}</p>
     </article>
   );
 }

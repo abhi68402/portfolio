@@ -77,15 +77,6 @@ export const commands = {
         : ["Nice try. This incident will be reported to Darth Vader."],
   },
   "rm": { hidden: true, run: () => ["rm: nope. This portfolio is load-bearing."] },
-  bolt: {
-    hidden: true,
-    run: () => [
-      { text: "BOLT · tiny robot · co-pilot", tone: "accent" },
-      "  battery   97%",
-      "  hobbies   blinking, waving, giving tips",
-      "  location  bottom-right corner (it likes the view)",
-    ],
-  },
   hello: { hidden: true, run: () => ["General Kenobi!"] },
 };
 

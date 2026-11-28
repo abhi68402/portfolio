@@ -1,6 +1,6 @@
 # Harshit Abhinav · Space Notebook Portfolio
 
-A personal portfolio styled as an engineer's mission notebook: dot-grid paper, ink text, a highlighter, taped index cards, red-pen margin notes, and hand-drawn space doodles that sketch themselves in as you scroll. It's built to be read first: everything a recruiter needs is plain, high-contrast text. The fun is light: a tiny robot co-pilot called **Bolt**, a few toys (real numbers, wave button, pet the dog, skills with receipts), an optional night-sky dark mode and hidden easter eggs.
+A personal portfolio styled as an engineer's mission notebook: dot-grid paper, ink text, a highlighter, taped index cards, red-pen margin notes, and hand-drawn space doodles that sketch themselves in as you scroll. It's built to be read first: everything a recruiter needs is plain, high-contrast text. The fun is light: a few toys (real numbers, a live local-time sky, pet the dog, skills with receipts), an optional night-sky dark mode and hidden easter eggs.
 
 **Stack:** React 19 · Vite · Tailwind CSS v4 · Motion (Framer Motion) · HTML5 Canvas · fully static.
 
@@ -41,12 +41,12 @@ Almost everything lives in **`src/data/content.js`**. Search it for `TODO` to fi
 | Name, roles that rotate in the hero, tagline, location, email, links | `profile` |
 | About text and hobbies | `about` |
 | Skill groups and levels (0–100); listed in the Toolkit section | `skillGroups` |
-| What Bolt the robot says (hello, per-section lines, tips) | `robot` |
 | The "now building" tile in the hero | `nowBuilding` |
+| What you're looking for (under "Graduated and open to work" in About) | `rightNow` |
 | Hero "By the numbers" figures | `stats` |
 | "Strengths" (personal skills) in the Skills section | `strengths` |
 | Which project proves each skill (receipts) | `src/data/proof.js` |
-| Projects (add, remove, reorder; `featured: true` gets tape; `note` is the red-pen scribble; `photo` is the image name for the About photo stack) | `projects` |
+| Projects (add, remove, reorder; `featured: true` gets tape; `note` is the red-pen scribble; `photo` names an optional screenshot, currently unused) | `projects` |
 | Internships and jobs | `experience` |
 | Certifications (set to `[]` to hide the section) | `certifications` |
 | Navbar labels and stage names | `sections` |
@@ -56,8 +56,8 @@ Almost everything lives in **`src/data/content.js`**. Search it for `TODO` to fi
 - **Resume:** put your PDF at `public/resume/Harshit_Abhinav_Resume.pdf` (same name, overwrite the placeholder).
 - **Contact form:** sends in-page through `api/contact.js` (Vercel function + [Resend](https://resend.com)). Setup: sign up at resend.com, create an API key, then in Vercel go to Project, Settings, Environment Variables and add `RESEND_API_KEY` (the key) and `CONTACT_TO_EMAIL` (where you want messages), for Production, then redeploy. Until then the form falls back to opening the visitor's email app. See `.env.example`. Resend's test sender only delivers to the email you signed up with; verify a domain to send elsewhere and set `CONTACT_FROM`.
 - **Photos:** originals live in `assets-src/photos/` (`hero`, `fun`). Replace one with the same name, then run `npm run images` to rebuild the compressed versions and the link-preview image.
-- **Project photos (About stack):** `assets-src/projects/vyu.png` is a real screenshot of cinevyu.site; the other projects use generated covers (drawn in `scripts/optimize-images.mjs`, labelled "Project cover"). To use your own screenshot, save it as `assets-src/projects/<project id>.png` (it replaces the cover automatically), then run `npm run images`. Each project's `photo` field in `content.js` names the output (`proj-<id>`).
-- **Your URL:** after deploying, replace `harshit-abhinav.vercel.app` in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
+- **Project photos:** these appear in the About section's project photo pile. All six (`vyu`, `sigrun`, `clearsight`, `ecobin`, `nasa-rul`, `hyd-days`) are illustrated covers drawn in `scripts/project-covers.mjs` (tagged "Illustration"). The real screenshots/photos live in `assets-src/projects/real/`; to use one (or your own image) instead of a cover, save it as `assets-src/projects/<project id>.png`, then run `npm run images`. Each project's `photo` field in `content.js` names the output (`proj-<id>`).
+- **Your URL:** the site lives at `https://www.abhinavdev.site/` (Vercel; `abhinavdev.site` redirects to `www`). A copy is also published to GitHub Pages at `https://abhi68402.github.io/portfolio/` by `.github/workflows/deploy-pages.yml`; its canonical link points to the main domain. To change domains, replace the URL in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
 
 ---
 
@@ -69,7 +69,7 @@ public/                    files served as-is: photos, resume, og-image, favicon
 scripts/optimize-images.mjs  crops + compresses photos, builds og-image.jpg
 src/
   main.jsx                 starts the app, loads fonts and CSS
-  App.jsx                  page order; loads Bolt + terminal; backtick shortcut
+  App.jsx                  page order; loads the terminal; backtick shortcut
   index.css                paper/ink colour tokens (light + night), cards, buttons, highlighter, doodle animation
   data/content.js          ALL your text and data
   hooks/                   active section, safe localStorage, scrolling
@@ -79,7 +79,6 @@ src/
     sections/              Hero (+ HeroTiles), About, Skills, Projects, Experience, Certifications, Contact
     skills/                (skills now live in sections/Skills.jsx + data/proof.js)
     projects/              index-card ProjectCard, filters, details modal
-    robot/Robot.jsx        Bolt, the tiny robot co-pilot
     fun/                   Toasts, Konami Rocket, useVisitorReactions
     terminal/              commands.js (what each command prints) + Terminal.jsx
     ui/                    Button, Badge, Modal, Photo
@@ -91,11 +90,10 @@ src/
 - **Theme:** light notebook by default; the moon button switches to a night-sky mode with a starfield (`notebook/Starfield.jsx`). The choice is remembered. Every colour is a token at the top of `index.css`.
 - **Doodles** (`notebook/Sketch.jsx`) are small SVG drawings. Each path has `pathLength="1"`, so CSS can animate the stroke from hidden to drawn when it scrolls into view.
 - **The highlighter** (`Highlight.jsx`) is a yellow background that grows from 0% to 100% width the first time the words are seen.
-- **Bolt** (`robot/Robot.jsx`) is one SVG. Its pupils move toward your cursor, it blinks on a timer, waves on arrival, says one line per section, gives a tip on click and dozes after a minute idle. It never moves around or covers content; the × or the footer hides it.
 
 ### Fun bits
 
-- Hero tiles: **Now building** progress, **By the numbers** (real figures that count up), and a **wave** button that remembers how many times you've waved.
+- Hero tiles: **Now building** progress, **By the numbers** (real figures that count up), and **My local time** (a sun or moon crosses a little sky as the day passes in India, with what I'm probably doing and how far ahead or behind the visitor is; time zone is `profile.timezone`).
 - **Pet the dog** in About (hearts + a pet counter).
 - **Toolkit:** click a skill marked ↗ to see the project that proves it.
 - **Polish:** cards you hover come forward while the rest fade back, a soft desk-lamp glow follows the cursor, buttons have a springy feel, the email copy button morphs to "Copied", and the footer links to every earlier version of the site.
@@ -105,7 +103,7 @@ src/
 
 ### Easter eggs
 
-- Press `` ` `` anywhere (or click `>_` in the footer) for the terminal. Try `help`, then the hidden ones: `sudo hire harshit`, `goto projects`, `hello`, `bolt`, `launch`.
+- Press `` ` `` anywhere (or click `>_` in the footer) for the terminal. Try `help`, then the hidden ones: `sudo hire harshit`, `goto projects`, `hello`, `launch`.
 - The Konami code (↑↑↓↓←→←→BA) launches a doodle rocket.
 - Switch tabs and the title waves at you; returning visitors get a welcome back.
 

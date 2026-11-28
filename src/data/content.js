@@ -11,26 +11,27 @@ export const profile = {
   lastName: "Abhinav",
   // The hero cycles through these, so the page works for any role you apply to.
   roles: ["AI / ML Engineer", "Deep Learning Builder", "Computer Vision Engineer", "Full Stack Developer", "Systems Tinkerer"],
-  tagline: "I train models that see, predict and adapt, then ship them inside real software: a BiLSTM that forecasts jet-engine failure, a vision model distilled to run at 60 FPS, and the apps around them.",
+  tagline: "Computer Science graduate who trains models that see, predict and adapt, and builds the software around them. Now looking for my first full-time role.",
   location: "India", // TODO: e.g. "Visakhapatnam, IN"
   timezone: "Asia/Kolkata",
   education: {
     degree: "B.Tech, Computer Science & Engineering",
     school: "GITAM University",
     year: "2026",
+    cgpa: "8.33",
   },
   email: "gompaharshit7@gmail.com",
   links: {
     github: "https://github.com/abhi68402",
     linkedin: "https://www.linkedin.com/in/harshit-abhinav-29ba54232/",
   },
-  resume: "/resume/Harshit_Abhinav_Resume.pdf", // drop your PDF at public/resume/
-  status: "Open to full-time roles · 2026",
+  resume: `${import.meta.env.BASE_URL}resume/Harshit_Abhinav_Resume.pdf`, // drop your PDF at public/resume/
+  status: "Graduated 2026 · open to full-time roles",
 };
 
 export const about = {
   lines: [
-    "I'm a CSE student at GITAM (B.Tech, 8.10 GPA) who builds AI that leaves the notebook and runs in the real world.",
+    "I'm a CSE graduate from GITAM (B.Tech) who builds AI that leaves the notebook and runs in the real world.",
     "As an AI/ML intern at Intel I distilled a SwinIR model into a real-time sharpener, shrinking it from 38 MB to 1.8 MB. I've also predicted jet-engine failures with BiLSTMs and built a campus-wide smart-bin network. Around the models I build the rest: web apps, IoT sensors, even a RISC-V kernel.",
     "I care about models that are fast enough to use, measured honestly, and wrapped in software people actually open.",
     "Right now I'm looking for an AI / ML or software team where I can ship, learn fast and own real problems.",
@@ -39,8 +40,9 @@ export const about = {
     { icon: "🐕", label: "Befriending every street dog", note: "rain or shine" },
     { icon: "🌌", label: "Star Wars & sci-fi", note: "can quote the original trilogy on demand" },
     { icon: "🎬", label: "Dune & David Fincher films", note: "Fight Club, Se7en, Zodiac, The Social Network, Gone Girl" },
-    { icon: "🎮", label: "Gaming", note: "hence the minigame" },
+    { icon: "🎮", label: "Gaming", note: "hence the easter eggs on this site" },
     { icon: "📷", label: "Photography & travel", note: "mostly cities and skies" },
+    { icon: "🤖", label: "Building SIDEKICK", note: "my own AI sidekick, running on a mini computer" },
   ],
 };
 
@@ -83,31 +85,12 @@ export const strengths = [
 
 export const learning = ["LLMs & RAG", "Model deployment (MLOps)", "Transformers for vision"];
 
-// Bolt, the tiny robot co-pilot in the corner. Change what it says here.
-export const robot = {
-  name: "Bolt",
-  hello: "Hi! I'm Bolt, Harshit's co-pilot. Click me for tips.",
-  // said once per visit when each section comes into view
-  lines: {
-    about: "That's my engineer. He shares his umbrella with street dogs.",
-    skills: "Every skill here comes with receipts. Click one!",
-    projects: "Sigrun is a whole operating system. I run on it. (Not really.)",
-    experience: "Flight record: where he's been on missions so far.",
-    certifications: "Badges earned. Shiny.",
-    contact: "Send a message and watch it fly. ✈️",
-  },
-  tips: [
-    "His resume is one click away, top of the page.",
-    "Psst: press ` (backtick) for a secret terminal.",
-    "Click a skill to see the project that proves it.",
-    "Try the Konami code: ↑ ↑ ↓ ↓ ← → ← → B A",
-    "Vyu is live. Go pick a cinema seat in 3D!",
-    "Pet the dog in the About section. Trust me.",
-    "Type 'sudo hire harshit' in the terminal.",
-  ],
+// The "now building" tile in the hero. Update it whenever you like.
+// The "Graduated and open to work" line at the top of the About section.
+export const rightNow = {
+  lookingFor: "Full-time roles in AI / ML or software engineering",
 };
 
-// The "now building" tile in the hero. Update it whenever you like.
 export const nowBuilding = { title: "Sigrun", what: "a RISC-V kernel that makes AI agents ask before they act", progress: 62 };
 
 // "By the numbers" tile in the hero: real figures from the projects.
@@ -282,11 +265,13 @@ export const experience = [
 ];
 
 // Leave this array empty ([]) to hide the section entirely.
+// From the GitHub profile README. Add `year` and a credential `url` when you have them
+// (the card hides the year if it's empty and becomes a link if `url` is set).
 export const certifications = [
-  { name: "PwC Launchpad", issuer: "PwC", note: "Salesforce CRM, workflow automation and process optimization.", url: "" },
-  { name: "Power BI", issuer: "PwC Switzerland", note: "Data visualization through Power BI dashboards.", url: "" },
-  { name: "CCNA", issuer: "Cisco", note: "Networking, routing, switching and secure connectivity for scalable systems.", url: "" },
-  { name: "Data Science", issuer: "BCG", note: "Efficient data analysis with Python, including Pandas and NumPy.", url: "" },
+  { name: "PwC Launchpad", issuer: "PwC", badge: "PwC", focus: "Salesforce CRM, workflow automation and process optimization.", year: "", url: "" },
+  { name: "Power BI", issuer: "PwC Switzerland", badge: "BI", focus: "Data visualization through Power BI dashboards.", year: "", url: "" },
+  { name: "CCNA", issuer: "Cisco", badge: "CCNA", focus: "Networking, routing, switching and secure connectivity for scalable systems.", year: "", url: "" },
+  { name: "Data Science", issuer: "BCG", badge: "BCG", focus: "Efficient data analysis with Python, including Pandas and NumPy.", year: "", url: "" },
 ];
 
 // Navbar + section order. Each section is a "log entry" in the mission notebook.

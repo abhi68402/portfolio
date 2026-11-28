@@ -16,10 +16,13 @@ export default function Contact() {
           <p className="flex items-center gap-2 text-sm text-muted">
             <span className="pulse-dot h-2 w-2 rounded-full bg-blue" /> Usually replies within a day · {profile.status}
           </p>
-          <ChannelLink label="Email" value={profile.email} href={`mailto:${profile.email}`} copy={profile.email} />
-          <ChannelLink label="LinkedIn" value="in/harshit-abhinav" href={profile.links.linkedin} external />
-          <ChannelLink label="GitHub" value="github.com/abhi68402" href={profile.links.github} external />
-          <ChannelLink label="Resume" value="Download PDF" href={profile.resume} download />
+          {/* the four links share the column's height, so its bottom meets the form's */}
+          <div className="flex flex-col gap-5 lg:flex-1">
+            <ChannelLink label="Email" value={profile.email} href={`mailto:${profile.email}`} copy={profile.email} />
+            <ChannelLink label="LinkedIn" value="in/harshit-abhinav" href={profile.links.linkedin} external />
+            <ChannelLink label="GitHub" value="github.com/abhi68402" href={profile.links.github} external />
+            <ChannelLink label="Resume" value="Download PDF" href={profile.resume} download />
+          </div>
         </div>
 
         <ContactForm />
@@ -39,7 +42,7 @@ function ChannelLink({ label, value, href, external, download, copy }) {
     } catch { /* clipboard blocked: the link still works */ }
   };
   return (
-    <div className="card lift group flex items-center gap-3">
+    <div className="card lift group flex items-center gap-3 lg:flex-1">
       <a
         href={href}
         {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
@@ -119,6 +122,7 @@ function ContactForm() {
       form.reset();
       setPlane((p) => p + 1); // fold it into a paper plane and send it off
       setState("sent");
+      setPlane((p) => p + 1); // fold it into a paper plane and send it off
       window.dispatchEvent(new CustomEvent("toast", { detail: { icon: "✈️", text: "Message delivered! Talk soon." } }));
     } catch {
       // Not configured, offline, or the service failed: never dead-end, offer the email app.
@@ -146,15 +150,16 @@ function ContactForm() {
           {errText("email")}
         </label>
       </div>
+      {/* honeypot for spam bots: hidden from people and screen readers */}
+      <label aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
+        Website
+        <input name="website" tabIndex={-1} autoComplete="off" />
+      </label>
       <label className="mt-4 block text-sm font-medium">
         Message
         <textarea name="message" required maxLength={5000} rows={5} className={`${field} resize-y`} placeholder="We'd love to talk about a role on our team…" {...a11y("message")} />
         {errText("message")}
       </label>
-      {/* Honeypot: invisible to people, tempting to bots */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
-      </div>
       <div className="mt-5 flex flex-wrap items-center gap-4">
         <button type="submit" disabled={state === "sending"} className="btn btn-primary disabled:opacity-60">
           {state === "sending" ? "Sending…" : "Send it ✈"}
