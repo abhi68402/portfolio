@@ -11,6 +11,16 @@ import ProjectStack from "../projects/ProjectStack";
 
 // LOG ENTRY 02 · Crew profile. Left: "Graduated and open to work", who I am and
 // the key facts, then a pile of project snapshots. Right: the dog photo, plus side quests.
+function withLinks(line) {
+  const terms = Object.keys(about.links || {});
+  if (!terms.length) return line;
+  return line.split(new RegExp(`(${terms.join("|")})`)).map((part, i) =>
+    about.links[part]
+      ? <a key={i} href={about.links[part]} target="_blank" rel="noopener noreferrer" className="squiggle text-ink hover:text-blue">{part}</a>
+      : part
+  );
+}
+
 export default function About() {
   const [more, setMore] = useState(false);
   const moreId = useId();
@@ -31,7 +41,7 @@ export default function About() {
           <p className="mt-2 text-base text-muted">Looking for {rightNow.lookingFor.charAt(0).toLowerCase() + rightNow.lookingFor.slice(1)}.</p>
           <p className="mt-4 border-t border-dashed border-line-strong pt-4 font-serif text-lg font-medium leading-snug sm:mt-6 sm:pt-6 sm:text-2xl">{about.lines[0]}</p>
           <div id={moreId} className="mt-3 space-y-3 text-base leading-relaxed text-muted sm:mb-6 sm:mt-5 sm:space-y-4 sm:text-lg">
-            {about.lines.slice(1).map((line, i) => <p key={line} className={!more && i >= 1 ? "max-sm:hidden" : ""}>{line}</p>)}
+            {about.lines.slice(1).map((line, i) => <p key={line} className={!more && i >= 1 ? "max-sm:hidden" : ""}>{withLinks(line)}</p>)}
           </div>
           <button
             type="button"
