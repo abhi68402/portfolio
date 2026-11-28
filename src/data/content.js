@@ -27,19 +27,22 @@ export const profile = {
   },
   resume: `${import.meta.env.BASE_URL}resume/Harshit_Abhinav_Resume.pdf`, // drop your PDF at public/resume/
   status: "Graduated 2026 · open to full-time roles",
+  // The contact form sends from the page. With formspreeId "" it uses FormSubmit
+  // (free, no signup): the FIRST message sends an "Activate form" email to the
+  // address above; click it once and every later message arrives normally.
+  // Prefer Formspree? Create a free form at formspree.io and paste its ID here.
+  formspreeId: "",
 };
 
 export const about = {
   lines: [
-    "I'm a CSE graduate from GITAM (B.Tech) who builds AI that leaves the notebook and runs in the real world.",
-    "As an AI/ML intern at Intel I distilled a SwinIR model into a real-time sharpener, shrinking it from 38 MB to 1.8 MB. I've also predicted jet-engine failures with BiLSTMs and built a campus-wide smart-bin network. Around the models I build the rest: web apps, IoT sensors, even a RISC-V kernel.",
-    "I care about models that are fast enough to use, measured honestly, and wrapped in software people actually open.",
-    "Right now I'm looking for an AI / ML or software team where I can ship, learn fast and own real problems.",
+    "I'm a Computer Science graduate from GITAM University who loves building AI that works outside the notebook.",
+    "I'm happiest where an idea meets real people: working out what actually needs solving, then learning whatever it takes to build it.",
+    "I do my best work in small teams that move fast, explain things plainly and care about the details.",
   ],
   hobbies: [
     { icon: "🐕", label: "Befriending every street dog", note: "rain or shine" },
     { icon: "🌌", label: "Star Wars & sci-fi", note: "can quote the original trilogy on demand" },
-    { icon: "🎬", label: "Dune & David Fincher films", note: "Fight Club, Se7en, Zodiac, The Social Network, Gone Girl" },
     { icon: "🎮", label: "Gaming", note: "hence the easter eggs on this site" },
     { icon: "📷", label: "Photography & travel", note: "mostly cities and skies" },
     { icon: "🤖", label: "Building SIDEKICK", note: "my own AI sidekick, running on a mini computer" },
@@ -76,11 +79,9 @@ export const skillGroups = [
 // "Strengths" card in the Skills section: how I work on projects and what
 // they taught me. Personal skills, in my own words.
 export const strengths = [
-  { title: "Leading small teams", text: "Split ClearSight across three of us and merged it into one system." },
-  { title: "Learning fast, from scratch", text: "Taught myself RISC-V, OpenSBI and QEMU for Sigrun." },
-  { title: "Owning it end to end", text: "From wiring a sensor to shipping the dashboard people use." },
-  { title: "Patient, methodical debugging", text: "Isolate it, test one idea at a time, even for kernel freezes." },
-  { title: "Thinking about the user", text: "Vyu began with a real seat-map frustration, accessible from day one." },
+  { title: "Leading small teams", text: "Ran a three-person team on ClearSight." },
+  { title: "Learning fast", text: "Taught myself RISC-V to build Sigrun." },
+  { title: "Owning it end to end", text: "From the sensor wiring to the dashboard." },
 ];
 
 export const learning = ["LLMs & RAG", "Model deployment (MLOps)", "Transformers for vision"];
@@ -243,23 +244,23 @@ export const projects = [
 
 export const experience = [
   {
-    role: "AI/ML Intern, Team Lead",
-    org: "Intel Corp · Unnati Industrial Training",
-    period: "May 2025 – Jul 2025",
+    role: "Team Lead, AI Project Intern",
+    org: "Intel Unnati Industrial Training",
+    period: "2025",
     location: "Remote",
     bullets: [
       "Led a 3-person team building a real-time image sharpening model with knowledge distillation (SwinIR → IMDN).",
-      "Delivered a lightweight student model aimed at 30–60 FPS for video conferencing, cut from 38 MB to 1.8 MB (SSIM > 0.90).",
+      "Delivered a lightweight student model aimed at 30–60 FPS for video conferencing.",
     ],
   },
   {
-    role: "Software Engineering Intern",
+    role: "Software Engineering Intern", // TODO: fill from resume (SmartKnower internship)
     org: "SmartKnower",
-    period: "Oct 2022 – Dec 2022",
-    location: "",
+    period: "Month 2025 – Month 2025", // TODO: fill from resume
+    location: "City / Remote", // TODO: fill from resume
     bullets: [
-      "Built a CNN on the MNIST dataset, with normalization and categorical encoding, reaching 95% accuracy.",
-      "Led a 5-member team, coordinating tasks across project management, communication and cross-functional work.",
+      "What you built, with a number if you can (users, speed-up, accuracy).", // TODO: fill from resume
+      "The tech you used and what you owned end to end.", // TODO: fill from resume
     ],
   },
 ];
@@ -268,10 +269,10 @@ export const experience = [
 // From the GitHub profile README. Add `year` and a credential `url` when you have them
 // (the card hides the year if it's empty and becomes a link if `url` is set).
 export const certifications = [
-  { name: "PwC Launchpad", issuer: "PwC", badge: "PwC", focus: "Salesforce CRM, workflow automation and process optimization.", year: "", url: "" },
-  { name: "Power BI", issuer: "PwC Switzerland", badge: "BI", focus: "Data visualization through Power BI dashboards.", year: "", url: "" },
-  { name: "CCNA", issuer: "Cisco", badge: "CCNA", focus: "Networking, routing, switching and secure connectivity for scalable systems.", year: "", url: "" },
-  { name: "Data Science", issuer: "BCG", badge: "BCG", focus: "Efficient data analysis with Python, including Pandas and NumPy.", year: "", url: "" },
+  { name: "AWS Solutions Architect", issuer: "Amazon Web Services", badge: "AWS", focus: "Cloud-native infrastructure, AI systems", year: "", url: "" },
+  { name: "Cisco CCNA", issuer: "Cisco", badge: "CCNA", focus: "Networking, routing, switching, secure connectivity", year: "", url: "" },
+  { name: "PwC Launchpad", issuer: "PwC", badge: "PwC", focus: "Salesforce CRM & automation workflows", year: "", url: "" },
+  { name: "PepsiCo Job Simulation", issuer: "PepsiCo", badge: "PEP", focus: "Continuous deployment, CI/CD", year: "", url: "" },
 ];
 
 // Navbar + section order. Each section is a "log entry" in the mission notebook.

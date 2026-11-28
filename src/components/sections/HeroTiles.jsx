@@ -23,7 +23,7 @@ export default function HeroTiles() {
 
 function NowBuilding() {
   return (
-    <article className="card deck-card tilt-l lift h-full p-5">
+    <article className="card deck-card tilt-l lift h-full max-md:h-auto p-5">
       <p className="hud-label flex items-center gap-2"><span className="pulse-dot h-2 w-2 rounded-full bg-red" /> Now building</p>
       <h3 className="mt-2 font-serif text-2xl font-semibold">{nowBuilding.title}</h3>
       <p className="text-sm text-muted">{nowBuilding.what}</p>
@@ -41,7 +41,7 @@ function ByTheNumbers() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   return (
-    <article ref={ref} className="card deck-card tape-blue tape lift relative h-full p-5">
+    <article ref={ref} className="card deck-card tape-blue tape lift relative h-full max-md:h-auto p-5">
       <p className="hud-label">By the numbers</p>
       <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-4">
         {stats.map((s) => (
@@ -130,7 +130,7 @@ function LocalTime() {
   const ampm = t.h < 12 ? "am" : "pm";
 
   return (
-    <article className="card deck-card tilt-r lift tape relative flex h-full flex-col p-5">
+    <article className="card deck-card tilt-r lift tape relative flex h-full max-md:h-auto flex-col p-5">
       <p className="hud-label">My local time</p>
       <div className="relative mt-2">
         <svg viewBox="0 0 200 68" className="h-auto w-full" aria-hidden="true">
