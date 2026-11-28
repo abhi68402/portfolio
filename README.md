@@ -57,7 +57,7 @@ Almost everything lives in **`src/data/content.js`**. Search it for `TODO` to fi
 - **Contact form:** by default it opens the visitor's email app. To receive messages directly, make a free form at [formspree.io](https://formspree.io), copy the ID (the part after `/f/`), and paste it into `profile.formspreeId`.
 - **Photos:** originals live in `assets-src/photos/` (`hero`, `fun`). Replace one with the same name, then run `npm run images` to rebuild the compressed versions and the link-preview image.
 - **Project photos:** these appear in the About section's project photo pile. All six (`vyu`, `sigrun`, `clearsight`, `ecobin`, `nasa-rul`, `hyd-days`) are illustrated covers drawn in `scripts/project-covers.mjs` (tagged "Illustration"). The real screenshots/photos live in `assets-src/projects/real/`; to use one (or your own image) instead of a cover, save it as `assets-src/projects/<project id>.png`, then run `npm run images`. Each project's `photo` field in `content.js` names the output (`proj-<id>`).
-- **Your URL:** the site lives at `https://www.abhinavdev.site/` (Vercel; `abhinavdev.site` redirects to `www`). A copy is also published to GitHub Pages at `https://abhi68402.github.io/portfolio/` by `.github/workflows/deploy-pages.yml`; its canonical link points to the main domain. To change domains, replace the URL in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
+- **Your URL:** the site lives at `https://www.abhinavdev.site/` (Vercel; `abhinavdev.site` redirects to `www`). To change domains, replace the URL in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
 
 ---
 
@@ -126,7 +126,7 @@ src/
 6. Put that final URL into `index.html`, `public/robots.txt` and `public/sitemap.xml`, commit and push. Vercel redeploys on every push.
 7. Check the LinkedIn preview at [linkedin.com/post-inspector](https://www.linkedin.com/post-inspector/).
 
-**Alternative, GitHub Pages:** run `npm run build` and publish the `dist/` folder (for example with the `gh-pages` package). If the site lives at `username.github.io/portfolio/`, add `base: "/portfolio/"` to `vite.config.js`.
+**Analytics:** the site uses Vercel Web Analytics (`<Analytics />` in `src/main.jsx`). Turn it on once under your project's **Analytics** tab in the Vercel dashboard; it only records on Vercel deployments.
 
 ---
 

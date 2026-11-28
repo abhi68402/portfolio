@@ -1,6 +1,6 @@
 // Responsive photo: the browser picks the smallest WebP that looks sharp,
 // with a JPG fallback. Lazy-loaded unless `priority` is set (only the hero).
-const BASE = import.meta.env.BASE_URL; // "/" or "/portfolio/" on GitHub Pages
+const BASE = import.meta.env.BASE_URL; // "/" on Vercel
 
 export default function Photo({ name, alt, sizes = "(min-width: 1024px) 400px, 90vw", priority = false, className = "", width = 800, height = 1000 }) {
   const set = [480, 800, 1200].map((w) => `${BASE}photos/${name}-${w}.webp ${w}w`).join(", ");
