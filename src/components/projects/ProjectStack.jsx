@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { projects } from "../../data/content";
 import { scrollToSection } from "../../hooks/scrollTo";
+import useDeck from "../../hooks/useDeck";
+import DeckNav from "../ui/DeckNav";
 import Photo from "../ui/Photo";
 
 // A pile of taped project snapshots. Click the pile (or Next) and the top card
@@ -21,6 +23,7 @@ const SHOWN = REST.length;
 const ANIM_MS = 320;
 
 export default function ProjectStack() {
+  const { cur, goTo, isDeck, deckProps } = useDeck();
   const [top, setTop] = useState(0); // index into picks of the card in front
   const [leaving, setLeaving] = useState(null); // { i, dir } while a card animates away
   const timer = useRef(0);
@@ -44,6 +47,37 @@ export default function ProjectStack() {
   };
 
   const current = picks[top];
+
+  // Phones: the pile is too small to read, so the snapshots become a sideways deck.
+  if (isDeck) {
+    return (
+      <div>
+        <h3 className="hud-label mb-1">Project snapshots</h3>
+        <ul {...deckProps("Project snapshots")} className="deck">
+          {picks.map((p, i) => (
+            <li key={p.id} className="deck-card flex">
+              <button
+                type="button"
+                onClick={() => scrollToSection("projects")}
+                aria-label={`${p.title}: go to projects`}
+                className={`card block w-full text-left ${i === 0 ? "tape" : ""} ${i % 2 ? "tape-blue" : ""}`}
+                style={{ padding: "0.5rem", transform: `rotate(${REST[i % SHOWN].r / 3}deg)` }}
+              >
+                <div className="aspect-[4/3] overflow-hidden rounded-sm bg-card-2">
+                  <Photo name={p.photo} alt="" width={800} height={600} sizes="84vw" />
+                </div>
+                <div className="mt-2 flex items-baseline justify-between gap-2">
+                  <span className="font-hand text-2xl leading-tight">{p.title}</span>
+                  <span className="hud-label">{p.year}</span>
+                </div>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <DeckNav labels={picks.map((p, i) => `Snapshot ${i + 1}: ${p.title}`)} cur={cur} goTo={goTo} groupLabel="Go to snapshot" className="mt-0" />
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col lg:min-h-0 lg:flex-1">

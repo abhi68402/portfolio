@@ -13,8 +13,8 @@ import MarginNote from "../notebook/MarginNote";
 export default function Contact() {
   return (
     <SectionFrame id="contact" title="Let's talk" kicker="Hiring, collaborating, or just want to argue about the best Star Wars film? The radio is on." doodle="comet">
-      <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] [&>*]:min-w-0">
-        <div className="flex flex-col gap-5">
+      <div className="grid gap-6 sm:gap-8 lg:grid-cols-[1fr_1.1fr] [&>*]:min-w-0">
+        <div className="flex flex-col gap-3 sm:gap-5">
           <p className="flex items-center gap-2 text-sm text-muted">
             <span className="pulse-dot h-2 w-2 rounded-full bg-blue" /> Usually replies within a day · {profile.status}
           </p>
@@ -49,7 +49,7 @@ function ChannelLink({ label, value, href, external, download, copy }) {
         href={href}
         {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
         {...(download ? { download: true } : {})}
-        className="flex min-w-0 flex-1 items-baseline gap-4 px-4 py-4"
+        className="flex min-w-0 flex-1 items-baseline gap-4 px-4 py-3 sm:py-4"
       >
         <span className="hud-label w-16 shrink-0 sm:w-20">{label}</span>
         <span className="truncate text-base font-medium transition group-hover:text-blue sm:text-lg">{value}</span>

@@ -1,6 +1,8 @@
 import { useCallback, useMemo, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { projects, projectFilters } from "../../data/content";
+import useDeck from "../../hooks/useDeck";
+import DeckNav from "../ui/DeckNav";
 import SectionFrame from "../layout/SectionFrame";
 import FilterTabs from "../projects/FilterTabs";
 import ProjectCard from "../projects/ProjectCard";
@@ -20,6 +22,9 @@ export default function Projects() {
   );
   const shown = filter === "all" ? ordered : ordered.filter((p) => p.category.includes(filter));
 
+  // Mobile deck: shared hook tracks the snapped card for the "2 / 6" counter and dots.
+  const { cur, goTo, deckProps } = useDeck(filter);
+
   return (
     <SectionFrame id="projects" title="Missions flown" kicker="What I built, why, and how. The red scribbles are my own notes." doodle="rocket">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -27,13 +32,15 @@ export default function Projects() {
         <p className="font-hand text-xl text-muted" aria-live="polite">{shown.length} missions on this page</p>
       </div>
 
-      <ul className="focus-list grid gap-x-7 gap-y-10 pt-3 md:grid-cols-2 lg:grid-cols-3">
+      <ul {...deckProps("Projects")} className="deck focus-list grid gap-x-7 gap-y-10 pt-3 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {shown.map((p) => (
             <ProjectCard key={p.id} project={p} index={ordered.indexOf(p)} onOpen={setOpen} />
           ))}
         </AnimatePresence>
       </ul>
+
+      <DeckNav labels={shown.map((p, i) => `Project ${i + 1}: ${p.title}`)} cur={cur} goTo={goTo} groupLabel="Go to project" />
 
       <AnimatePresence>{open && <ProjectModal key={open.id} project={open} onClose={close} />}</AnimatePresence>
     </SectionFrame>

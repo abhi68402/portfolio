@@ -273,3 +273,31 @@ body {
   @media (prefers-reduced-motion: reduce) { .pstack-card { transition: none; } }
 }
 
+/* ── Decks (phones): Projects, Skills, Hero tiles, About, Experience, Certs.
+   Cards sit side by side and snap as you swipe. Layouts are untouched from
+   768px up; below that the list becomes a horizontal scroller with the next
+   card peeking in. Counter + dots come from components/ui/DeckNav.jsx.      */
+@media (max-width: 767.98px) {
+  .deck {
+    display: flex; gap: 1rem; align-items: stretch;
+    margin-inline: -1rem; padding: 0.75rem 1rem 1.25rem;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 1rem;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .deck::-webkit-scrollbar { display: none; }
+  .deck:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 12px; }
+  .deck-card { flex: 0 0 84%; scroll-snap-align: start; scroll-snap-stop: always; animation: none; }
+  /* Teaser: drop the problem row, clamp the rest and trim the tech tags until "Show more". */
+  .deck-body[data-more="false"] .deck-problem { display: none; }
+  .deck-body[data-more="false"] .deck-solution { -webkit-line-clamp: 3; }
+  .deck-body[data-more="true"] dd { display: block; -webkit-line-clamp: unset; overflow: visible; }
+  .deck-dot:focus-visible { outline: 2px solid var(--blue); outline-offset: -6px; border-radius: 9999px; }
+  @media (prefers-reduced-motion: reduce) { .deck { scroll-behavior: auto; } }
+}
+
+/* Skills group tabs (phones) wrap into chips inside the deck card: a sideways
+   strip there would fight the deck's own swipe. */
+@media (max-width: 767.98px) {
+  #skills [role="tab"]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+}
