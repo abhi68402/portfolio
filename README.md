@@ -54,7 +54,7 @@ Almost everything lives in **`src/data/content.js`**. Search it for `TODO` to fi
 **Other things to replace:**
 
 - **Resume:** put your PDF at `public/resume/Harshit_Abhinav_Resume.pdf` (same name, overwrite the placeholder).
-- **Contact form:** by default it opens the visitor's email app. To receive messages directly, make a free form at [formspree.io](https://formspree.io), copy the ID (the part after `/f/`), and paste it into `profile.formspreeId`.
+- **Contact form:** sends in-page through `api/contact.js` (Vercel function + [Resend](https://resend.com)). Setup: sign up at resend.com, create an API key, then in Vercel go to Project, Settings, Environment Variables and add `RESEND_API_KEY` (the key) and `CONTACT_TO_EMAIL` (where you want messages), for Production, then redeploy. Until then the form falls back to opening the visitor's email app. See `.env.example`. Resend's test sender only delivers to the email you signed up with; verify a domain to send elsewhere and set `CONTACT_FROM`.
 - **Photos:** originals live in `assets-src/photos/` (`hero`, `fun`). Replace one with the same name, then run `npm run images` to rebuild the compressed versions and the link-preview image.
 - **Project photos (About stack):** `assets-src/projects/vyu.png` is a real screenshot of cinevyu.site; the other projects use generated covers (drawn in `scripts/optimize-images.mjs`, labelled "Project cover"). To use your own screenshot, save it as `assets-src/projects/<project id>.png` (it replaces the cover automatically), then run `npm run images`. Each project's `photo` field in `content.js` names the output (`proj-<id>`).
 - **Your URL:** after deploying, replace `harshit-abhinav.vercel.app` in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
