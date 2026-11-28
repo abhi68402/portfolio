@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useState } from "react";
 import { about, profile, rightNow } from "../../data/content";
 import { safeGet, safeSet } from "../../hooks/storage";
 import useDeck from "../../hooks/useDeck";
@@ -22,8 +22,6 @@ function withLinks(line) {
 }
 
 export default function About() {
-  const [more, setMore] = useState(false);
-  const moreId = useId();
   const { cur, goTo, deckProps } = useDeck();
   return (
     <SectionFrame id="about" title="Crew profile" doodle="moon">
@@ -40,18 +38,9 @@ export default function About() {
           </p>
           <p className="mt-2 text-base text-muted">Looking for {rightNow.lookingFor.charAt(0).toLowerCase() + rightNow.lookingFor.slice(1)}.</p>
           <p className="mt-4 border-t border-dashed border-line-strong pt-4 font-serif text-lg font-medium leading-snug sm:mt-6 sm:pt-6 sm:text-2xl">{about.lines[0]}</p>
-          <div id={moreId} className="mt-3 space-y-3 text-base leading-relaxed text-muted sm:mb-6 sm:mt-5 sm:space-y-4 sm:text-lg">
-            {about.lines.slice(1).map((line, i) => <p key={line} className={!more && i >= 1 ? "max-sm:hidden" : ""}>{withLinks(line)}</p>)}
+          <div className="mt-3 space-y-3 text-base leading-relaxed text-muted sm:mb-6 sm:mt-5 sm:space-y-4 sm:text-lg">
+            {about.lines.slice(1).map((line) => <p key={line}>{withLinks(line)}</p>)}
           </div>
-          <button
-            type="button"
-            aria-expanded={more}
-            aria-controls={moreId}
-            onClick={() => setMore((v) => !v)}
-            className="-ml-1 mt-1 flex min-h-11 items-center self-start px-1 text-sm font-medium text-muted hover:text-ink sm:hidden"
-          >
-            {more ? "Show less ↑" : "Show more ↓"}
-          </button>
           {/* mt-auto pins the facts to the bottom when the row is taller than the text */}
           <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-dashed border-line-strong pt-4 text-sm sm:mt-auto sm:grid-cols-4 sm:pt-5">
             <Fact k="Degree" v="B.Tech CSE" />

@@ -129,8 +129,16 @@ export default function Skills() {
       <MarginNote arrow="down" className="absolute -top-12 right-6 hidden sm:inline-flex">click a ↗ skill</MarginNote>
     </div>
   );
+  // Phone-only receipt footer: totals built from existing data (skill level, project status/year, tech tags).
+  const level = skillGroups.flatMap((g) => g.skills).find((s) => s.name === skill)?.level;
+  const stack = [...new Set(receipts.flatMap(({ p }) => p.tech || []))].filter((t) => t !== skill).slice(0, 6);
+  const totals = [
+    ["Items", String(receipts.length).padStart(2, "0")],
+    ...(level ? [["Skill level", `${level}/100`]] : []),
+    ...receipts.slice(0, 1).filter(({ p }) => p.status).map(({ p }) => ["Status", `${p.status} ${p.year || ""}`.trim()]),
+  ];
   const receiptCard = (
-    <div className="card deck-card tape p-4 sm:p-6" aria-live="polite">
+    <div className="card deck-card tape flex flex-col p-4 sm:p-6" aria-live="polite">
       <p className="hud-label">Receipt</p>
       <h3 className="mt-1 font-serif text-2xl font-semibold">{skill}</h3>
       <AnimatePresence mode="popLayout" initial={false}>
@@ -156,6 +164,24 @@ export default function Skills() {
           ))}
         </m.ul>
       </AnimatePresence>
+      <div className="mt-auto pt-5 md:hidden">
+        <dl className="border-t-2 border-dashed border-line-strong pt-3 font-mono text-sm">
+          {totals.map(([k, v]) => (
+            <div key={k} className="flex items-baseline gap-2 py-0.5">
+              <dt className="uppercase tracking-wide text-muted">{k}</dt>
+              <span aria-hidden="true" className="flex-1 border-b border-dotted border-line-strong" />
+              <dd className="font-semibold text-ink">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        {stack.length > 0 && (
+          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Also used with">
+            {stack.map((t) => <li key={t} className="rounded-md border border-dashed border-line-strong px-2 py-0.5 font-mono text-xs text-muted">{t}</li>)}
+          </ul>
+        )}
+        <div aria-hidden="true" className="mt-5 h-9 opacity-70" style={{ backgroundImage: "repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 9px, var(--ink) 9px 12px, transparent 12px 14px)" }} />
+        <p className="mt-2 text-center font-mono text-xs uppercase tracking-[0.2em] text-muted">Thank you · keep this receipt</p>
+      </div>
     </div>
   );
   const learningCard = (

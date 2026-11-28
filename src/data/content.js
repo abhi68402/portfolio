@@ -39,7 +39,7 @@ export const about = {
     "I'm a Computer Science graduate from GITAM University who loves building AI that works outside the notebook.",
     "I'm happiest where an idea meets real people: working out what actually needs solving, then learning whatever it takes to build it.",
     "I do my best work in small teams that move fast, explain things plainly and care about the details.",
-    "Off the clock I'm usually rewatching Dune or a David Fincher film, and I log everything on Letterboxd.",
+    "Off the clock I'm usually rewatching a Jonah Hill or Seth Rogen comedy, and I log everything on Letterboxd.",
   ],
   links: { Letterboxd: "https://letterboxd.com/abhinav47/" },
   hobbies: [
