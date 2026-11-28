@@ -26,20 +26,19 @@ export const profile = {
   },
   resume: "/resume/Harshit_Abhinav_Resume.pdf", // drop your PDF at public/resume/
   status: "Open to full-time roles · 2026",
-  // Formspree form ID (the part after formspree.io/f/). Leave "" to use mailto instead.
-  formspreeId: "", // TODO: create a free form at formspree.io and paste the ID
 };
 
 export const about = {
   lines: [
-    "I'm a CSE student at GITAM who builds AI that leaves the notebook and runs in the real world.",
-    "I've predicted jet-engine failures with BiLSTMs, distilled a SwinIR model into a real-time sharpener, and built a campus-wide smart-bin network. Around the models I build the rest: web apps, IoT sensors, even a RISC-V kernel.",
+    "I'm a CSE student at GITAM (B.Tech, 8.10 GPA) who builds AI that leaves the notebook and runs in the real world.",
+    "As an AI/ML intern at Intel I distilled a SwinIR model into a real-time sharpener, shrinking it from 38 MB to 1.8 MB. I've also predicted jet-engine failures with BiLSTMs and built a campus-wide smart-bin network. Around the models I build the rest: web apps, IoT sensors, even a RISC-V kernel.",
     "I care about models that are fast enough to use, measured honestly, and wrapped in software people actually open.",
     "Right now I'm looking for an AI / ML or software team where I can ship, learn fast and own real problems.",
   ],
   hobbies: [
     { icon: "🐕", label: "Befriending every street dog", note: "rain or shine" },
     { icon: "🌌", label: "Star Wars & sci-fi", note: "can quote the original trilogy on demand" },
+    { icon: "🎬", label: "Dune & David Fincher films", note: "Fight Club, Se7en, Zodiac, The Social Network, Gone Girl" },
     { icon: "🎮", label: "Gaming", note: "hence the minigame" },
     { icon: "📷", label: "Photography & travel", note: "mostly cities and skies" },
   ],
@@ -75,11 +74,11 @@ export const skillGroups = [
 // "Strengths" card in the Skills section: how I work on projects and what
 // they taught me. Personal skills, in my own words.
 export const strengths = [
-  { title: "Leading small teams", text: "On ClearSight I split the work across three people, kept us in sync and merged it into one system." },
-  { title: "Learning fast, from scratch", text: "Sigrun meant teaching myself RISC-V, OpenSBI and QEMU with no tutorial to follow." },
-  { title: "Owning it end to end", text: "I'm comfortable going from wiring a sensor to shipping the dashboard people actually use." },
-  { title: "Patient, methodical debugging", text: "Kernel bugs that freeze the whole machine taught me to slow down, isolate, and test one idea at a time." },
-  { title: "Thinking about the user", text: "Vyu started from a real frustration with seat maps, and accessibility was a goal from day one." },
+  { title: "Leading small teams", text: "Split ClearSight across three of us and merged it into one system." },
+  { title: "Learning fast, from scratch", text: "Taught myself RISC-V, OpenSBI and QEMU for Sigrun." },
+  { title: "Owning it end to end", text: "From wiring a sensor to shipping the dashboard people use." },
+  { title: "Patient, methodical debugging", text: "Isolate it, test one idea at a time, even for kernel freezes." },
+  { title: "Thinking about the user", text: "Vyu began with a real seat-map frustration, accessible from day one." },
 ];
 
 export const learning = ["LLMs & RAG", "Model deployment (MLOps)", "Transformers for vision"];
@@ -261,33 +260,33 @@ export const projects = [
 
 export const experience = [
   {
-    role: "Team Lead, AI Project Intern",
-    org: "Intel Unnati Industrial Training",
-    period: "2025",
+    role: "AI/ML Intern, Team Lead",
+    org: "Intel Corp · Unnati Industrial Training",
+    period: "May 2025 – Jul 2025",
     location: "Remote",
     bullets: [
       "Led a 3-person team building a real-time image sharpening model with knowledge distillation (SwinIR → IMDN).",
-      "Delivered a lightweight student model aimed at 30–60 FPS for video conferencing.",
+      "Delivered a lightweight student model aimed at 30–60 FPS for video conferencing, cut from 38 MB to 1.8 MB (SSIM > 0.90).",
     ],
   },
   {
-    role: "Software Engineering Intern", // TODO: fill from resume (SmartKnower internship)
+    role: "Software Engineering Intern",
     org: "SmartKnower",
-    period: "Month 2025 – Month 2025", // TODO: fill from resume
-    location: "City / Remote", // TODO: fill from resume
+    period: "Oct 2022 – Dec 2022",
+    location: "",
     bullets: [
-      "What you built, with a number if you can (users, speed-up, accuracy).", // TODO: fill from resume
-      "The tech you used and what you owned end to end.", // TODO: fill from resume
+      "Built a CNN on the MNIST dataset, with normalization and categorical encoding, reaching 95% accuracy.",
+      "Led a 5-member team, coordinating tasks across project management, communication and cross-functional work.",
     ],
   },
 ];
 
 // Leave this array empty ([]) to hide the section entirely.
 export const certifications = [
-  { name: "Certification name", issuer: "Issuer", year: "2025", url: "" }, // TODO
-  { name: "Certification name", issuer: "Issuer", year: "2025", url: "" }, // TODO
-  { name: "Certification name", issuer: "Issuer", year: "2024", url: "" }, // TODO
-  { name: "Certification name", issuer: "Issuer", year: "2024", url: "" }, // TODO
+  { name: "PwC Launchpad", issuer: "PwC", note: "Salesforce CRM, workflow automation and process optimization.", url: "" },
+  { name: "Power BI", issuer: "PwC Switzerland", note: "Data visualization through Power BI dashboards.", url: "" },
+  { name: "CCNA", issuer: "Cisco", note: "Networking, routing, switching and secure connectivity for scalable systems.", url: "" },
+  { name: "Data Science", issuer: "BCG", note: "Efficient data analysis with Python, including Pandas and NumPy.", url: "" },
 ];
 
 // Navbar + section order. Each section is a "log entry" in the mission notebook.
