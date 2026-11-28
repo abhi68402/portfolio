@@ -81,9 +81,11 @@ export const skillGroups = [
 // "Strengths" card in the Skills section: how I work on projects and what
 // they taught me. Personal skills, in my own words.
 export const strengths = [
-  { title: "Leading small teams", text: "Ran a three-person team on ClearSight." },
-  { title: "Learning fast", text: "Taught myself RISC-V to build Sigrun." },
-  { title: "Owning it end to end", text: "From the sensor wiring to the dashboard." },
+  { title: "Leading small teams", text: "Split ClearSight across three of us and merged it into one system." },
+  { title: "Learning fast, from scratch", text: "Taught myself RISC-V, OpenSBI and QEMU for Sigrun." },
+  { title: "Owning it end to end", text: "From wiring a sensor to shipping the dashboard people use." },
+  { title: "Patient, methodical debugging", text: "Isolate it, test one idea at a time, even for kernel freezes." },
+  { title: "Thinking about the user", text: "Vyu began with a real seat-map frustration, accessible from day one." },
 ];
 
 export const learning = ["LLMs & RAG", "Model deployment (MLOps)", "Transformers for vision"];

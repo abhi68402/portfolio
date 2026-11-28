@@ -25,12 +25,15 @@ export default function Hero() {
           <RoleLine />
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">{profile.tagline}</p>
 
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Button href={profile.resume} download icon="download">Download resume</Button>
-            <Button variant="ghost" href="#projects" icon="arrow" onClick={(e) => { e.preventDefault(); scrollToSection("projects"); }}>
-              See projects
+          {/* Phones: one row of three equal buttons with shorter labels. sm and up: the original layout. */}
+          <div className="mt-8 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-4">
+            <Button className="btn-hero" href={profile.resume} download icon="download">
+              <span className="sm:hidden">Resume</span><span className="hidden sm:inline">Download resume</span>
             </Button>
-            <Button variant="ghost" href="#contact" icon="mail" onClick={(e) => { e.preventDefault(); scrollToSection("contact"); }}>
+            <Button className="btn-hero" variant="ghost" href="#projects" icon="arrow" onClick={(e) => { e.preventDefault(); scrollToSection("projects"); }}>
+              <span className="sm:hidden">Projects</span><span className="hidden sm:inline">See projects</span>
+            </Button>
+            <Button className="btn-hero" variant="ghost" href="#contact" icon="mail" onClick={(e) => { e.preventDefault(); scrollToSection("contact"); }}>
               Say hi
             </Button>
           </div>

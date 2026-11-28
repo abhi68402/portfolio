@@ -131,6 +131,10 @@ body {
   }
   .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
   .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  /* Hero row on phones: three equal, centred buttons that fit a 360px screen */
+  @media (max-width: 639px) {
+    .btn-hero { justify-content: center; gap: 0.4rem; padding: 0.72rem 0.4rem; font-size: 0.9375rem; min-height: 44px; }
+  }
   .btn-primary { background: var(--blue); color: #fff; }
   [data-theme="dark"] .btn-primary { color: #0b1020; }
   [data-theme="dark"] .card { box-shadow: 0 0 0 1px rgb(154 184 255 / 0.05), 0 18px 40px -20px rgb(0 0 0 / 0.8); }
