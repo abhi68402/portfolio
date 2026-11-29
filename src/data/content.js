@@ -258,13 +258,13 @@ export const experience = [
     ],
   },
   {
-    role: "Software Engineering Intern", // TODO: fill from resume (SmartKnower internship)
+    role: "Software Engineering Intern",
     org: "SmartKnower",
-    period: "Month 2025 – Month 2025", // TODO: fill from resume
-    location: "City / Remote", // TODO: fill from resume
+    period: "Oct 2022 – Dec 2022",
+    location: "",
     bullets: [
-      "What you built, with a number if you can (users, speed-up, accuracy).", // TODO: fill from resume
-      "The tech you used and what you owned end to end.", // TODO: fill from resume
+      "Built a CNN model on the MNIST dataset, applying data preprocessing (normalization, categorical encoding) to achieve 95% accuracy and reduce training errors.",
+      "Led a 5-member team, coordinating tasks and collaborating effectively and gaining experience in project management, communication, and cross-functional teamwork.",
     ],
   },
 ];
