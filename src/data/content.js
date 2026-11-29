@@ -12,7 +12,7 @@ export const profile = {
   // The hero cycles through these, so the page works for any role you apply to.
   roles: ["AI / ML Engineer", "Deep Learning Builder", "Computer Vision Engineer", "Full Stack Developer", "Systems Tinkerer"],
   tagline: "Computer Science graduate who trains models that see, predict and adapt, and builds the software around them. Now looking for my first full-time role.",
-  location: "India", // TODO: e.g. "Visakhapatnam, IN"
+  location: "Hyderabad, India",
   timezone: "Asia/Kolkata",
   education: {
     degree: "B.Tech, Computer Science & Engineering",
@@ -65,15 +65,19 @@ export const skillGroups = [
   ] },
   { id: "web", name: "Web", level: 82, skills: [
     { name: "HTML / CSS", level: 88 }, { name: "React", level: 82 }, { name: "Tailwind CSS", level: 80 }, { name: "three.js", level: 62 },
+    { name: "Node.js", level: 74 }, { name: "Express.js", level: 72 }, { name: "RESTful APIs", level: 74 },
   ] },
   { id: "db", name: "Databases", level: 72, skills: [
-    { name: "MongoDB", level: 70 }, { name: "SQL (MySQL)", level: 76 },
+    { name: "MongoDB", level: 70 }, { name: "SQL (MySQL)", level: 76 }, { name: "SQLite", level: 72 },
   ] },
   { id: "iot", name: "IoT", level: 70, skills: [
     { name: "ESP32", level: 75 }, { name: "Sensors", level: 72 }, { name: "ThingSpeak", level: 66 },
   ] },
   { id: "tools", name: "Tools", level: 86, skills: [
-    { name: "Git", level: 85 }, { name: "GitHub", level: 88 }, { name: "VS Code", level: 90 }, { name: "QEMU", level: 60 },
+    { name: "Git", level: 85 }, { name: "GitHub", level: 88 }, { name: "VS Code", level: 90 }, { name: "QEMU", level: 60 }, { name: "Vercel", level: 72 },
+  ] },
+  { id: "cs", name: "CS fundamentals", level: 80, skills: [
+    { name: "Data structures & algorithms", level: 80 }, { name: "OOP", level: 80 },
   ] },
 ];
 
@@ -133,12 +137,13 @@ export const projects = [
     year: "2026",
     problem: "Booking-site seat maps are grids of squares that hide neck strain, blocked views and balcony overhangs.",
     solution: "A three.js explorer: pick a Hyderabad theatre and seat, then fly into the hall to see that exact view.",
-    tech: ["JavaScript", "three.js", "HTML/CSS", "WCAG 2.1"],
+    tech: ["JavaScript", "three.js", "PWA", "Vercel", "WCAG 2.1"],
     github: "https://github.com/abhi68402/vyu",
     demo: "https://www.cinevyu.site/",
     details: [
-      "Seat-by-seat 3D views for 50 Hyderabad cinemas, built with ES modules and three.js.",
-      "Runs fully offline and targets WCAG 2.1 AA accessibility.",
+      "Offline-first PWA rendering 50 Hyderabad theatres (54 halls, 26,556 seats) in 3D; 45 halls mapped to BookMyShow layouts.",
+      "A seat-scoring algorithm rates every seat 0 to 100 on viewing angle, distance and sightlines.",
+      "Runs fully offline, targets WCAG 2.1 AA, and reached about 2,700 visitors and 3,900 page views in its first 9 days.",
       "Deliberately not a booking app: no showtimes, payments or tickets, just the view.",
     ],
   },
@@ -180,8 +185,8 @@ export const projects = [
     demo: "",
     details: [
       "Trained on NASA's C-MAPSS FD001 turbofan degradation dataset.",
-      "Sliding-window sequences, sensor selection and normalisation feed a bidirectional LSTM regressor.",
-      "Evaluated with RMSE and the asymmetric NASA scoring function that punishes late predictions harder.", // TODO verify metrics/add numbers
+      "A Python and Pandas pipeline with sliding-window sequences and feature scaling feeds a bidirectional LSTM regressor.",
+      "Reaches an MAE of 9.77 cycles on test data; Group K-Fold validation improves generalisation.",
     ],
   },
   {
@@ -220,8 +225,8 @@ export const projects = [
     demo: "",
     details: [
       "Intel Unnati Industrial Training project; I led a team of three.",
-      "Teacher–student knowledge distillation keeps most of the teacher's quality at a fraction of the compute.",
-      "Targets real-time video conferencing workloads.",
+      "Trained on DIV2K and Unsplash with GPU training: SSIM above 0.90 and a Mean Opinion Score of 4.0/5 or higher.",
+      "Real-time 1080p at 30–60 FPS; model size cut from 38 MB to 1.8 MB (95% smaller).",
     ],
   },
   {
@@ -248,13 +253,14 @@ export const projects = [
 
 export const experience = [
   {
-    role: "Team Lead, AI Project Intern",
-    org: "Intel Unnati Industrial Training",
-    period: "2025",
+    role: "AI/ML Intern (Team Lead)",
+    org: "Intel Unnati Industrial Training Program",
+    period: "May 2025 – Jul 2025",
     location: "Remote",
     bullets: [
-      "Led a 3-person team building a real-time image sharpening model with knowledge distillation (SwinIR → IMDN).",
-      "Delivered a lightweight student model aimed at 30–60 FPS for video conferencing.",
+      "Led a 3-person team building Project ClearSight, a real-time image sharpener that distils a SwinIR teacher into a lightweight IMDN student in PyTorch.",
+      "Trained on DIV2K and Unsplash to reach SSIM above 0.90 and a MOS of 4.0/5 or higher.",
+      "Optimised for real-time 1080p at 30–60 FPS and cut model size from 38 MB to 1.8 MB (95% smaller).",
     ],
   },
   {
@@ -263,8 +269,8 @@ export const experience = [
     period: "Oct 2022 – Dec 2022",
     location: "",
     bullets: [
-      "Built a CNN model on the MNIST dataset, applying data preprocessing (normalization, categorical encoding) to achieve 95% accuracy and reduce training errors.",
-      "Led a 5-member team, coordinating tasks and collaborating effectively and gaining experience in project management, communication, and cross-functional teamwork.",
+      "Trained a CNN on the MNIST dataset in TensorFlow/Keras, applying data pre-processing to reach 95% accuracy and reduce training errors.",
+      "Directed a 5-member team through the deep learning workflow: pre-processing, training, evaluation and tuning.",
     ],
   },
 ];
@@ -273,10 +279,10 @@ export const experience = [
 // From the GitHub profile README. Add `year` and a credential `url` when you have them
 // (the card hides the year if it's empty and becomes a link if `url` is set).
 export const certifications = [
-  { name: "AWS Solutions Architect", issuer: "Amazon Web Services", badge: "AWS", focus: "Cloud-native infrastructure, AI systems", year: "", url: "" },
-  { name: "Cisco CCNA", issuer: "Cisco", badge: "CCNA", focus: "Networking, routing, switching, secure connectivity", year: "", url: "" },
-  { name: "PwC Launchpad", issuer: "PwC", badge: "PwC", focus: "Salesforce CRM & automation workflows", year: "", url: "" },
-  { name: "PepsiCo Job Simulation", issuer: "PepsiCo", badge: "PEP", focus: "Continuous deployment, CI/CD", year: "", url: "" },
+  { name: "AWS Solutions Architect", issuer: "Amazon Web Services", badge: "AWS", focus: "Cloud-native infrastructure and scalable deployment of AI systems", year: "", url: "" },
+  { name: "Cisco CCNA", issuer: "Cisco", badge: "CCNA", focus: "Networking, routing, switching and secure connectivity for scalable systems", year: "", url: "" },
+  { name: "PwC Launchpad", issuer: "PwC", badge: "PwC", focus: "Salesforce CRM, workflow automation and business process optimization", year: "", url: "" },
+  { name: "PepsiCo Job Simulation", issuer: "PepsiCo", badge: "PEP", focus: "Continuous integration and deployment (CI/CD) practices", year: "", url: "" },
 ];
 
 // Navbar + section order. Each section is a "log entry" in the mission notebook.
