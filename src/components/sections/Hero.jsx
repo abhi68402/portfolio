@@ -96,7 +96,9 @@ function RoleLine() {
 // The photo as a taped polaroid, with space doodles and a margin note around it
 function Polaroid() {
   return (
-    <div className="relative mx-auto w-full max-w-[380px]">
+    <div className="ht-hover relative mx-auto w-full max-w-[380px]">
+      <span aria-hidden="true" className="halftone halftone--plate is-yellow" />
+      <span aria-hidden="true" className="halftone halftone--plate is-blue" />
       <Sketch kind="planet" className="drift-rev absolute -right-2 -top-10 h-24 w-24 text-blue/70" />
       <Sketch kind="star" className="drift absolute -left-8 top-10 h-8 w-8 text-red/70" />
       <Sketch kind="orbit" className="drift absolute -bottom-10 -left-12 hidden h-24 w-32 text-blue/50 sm:block" />

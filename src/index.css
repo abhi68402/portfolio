@@ -305,3 +305,81 @@ body {
 @media (max-width: 767.98px) {
   #skills [role="tab"]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 }
+
+/* ── Halftone corner (inspired by halftone-print backgrounds) ───────────────
+   Real halftone made of plain CSS: a dot-grid tile plus a smooth gradient are
+   added together, then a high-contrast filter thresholds the sum, so dots
+   swell where the gradient is dark and vanish where it is light. A tint layer
+   colours the black dots ink-blue. On hover/focus the gradient's centre
+   darkens (animated via @property) and the dots swell, like a print
+   developing. No images, no JS, no extra requests. */
+@property --ht { syntax: "<number>"; inherits: false; initial-value: 0.5; }
+
+.halftone {
+  position: absolute;
+  top: 0; right: 0;
+  width: 52%; height: 46%;
+  border-top-right-radius: 11px;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+  --ht: 0.5;
+  transition: --ht 0.6s ease, opacity 0.4s, transform 0.5s cubic-bezier(.34, 1.56, .64, 1);
+  -webkit-mask-image: linear-gradient(to bottom left, #000 10%, transparent 85%);
+          mask-image: linear-gradient(to bottom left, #000 10%, transparent 85%);
+}
+.halftone::before {
+  content: "";
+  position: absolute; inset: -20%;
+  background:
+    radial-gradient(circle at center, #000 0, #000 calc(var(--ht) * 1.6px + 0.4px), #fff calc(var(--ht) * 1.6px + 1.6px)) 0 0 / var(--ht-size, 5px) var(--ht-size, 5px),
+    radial-gradient(circle at 100% 0%, #000 0%, #fff 78%);
+  background-blend-mode: screen;
+  filter: contrast(22);
+}
+.halftone::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--ht-ink, var(--blue));
+  mix-blend-mode: lighten;
+}
+.has-halftone > :not(.halftone) { position: relative; }
+.has-halftone:hover .halftone,
+.has-halftone:focus-within .halftone,
+.ht-hover:hover .halftone,
+.ht-hover:focus-within .halftone { --ht: 1; opacity: 0.8; }
+[data-theme="dark"] .halftone { mix-blend-mode: screen; opacity: 0.4; }
+[data-theme="dark"] .halftone::before { filter: contrast(22) invert(1); }
+[data-theme="dark"] .halftone::after { mix-blend-mode: multiply; }
+@media (prefers-reduced-motion: reduce) { .halftone { transition: none; } }
+
+/* Hero: two-ink halftone print behind the polaroid, blue and yellow plates
+   at different dot sizes so they overprint like a misregistered duotone. */
+.halftone--plate {
+  inset: -16px -22px -8px -10px;
+  width: auto; height: auto;
+  border-radius: 14px;
+  opacity: 1;
+  -webkit-mask-image: none; mask-image: none;
+  --ht-size: 9px;
+}
+.halftone--plate.is-blue { --ht-ink: var(--blue); transform: rotate(-3deg); }
+.halftone--plate.is-yellow {
+  --ht-ink: #f2b705; --ht-size: 6px; --ht: 0.7;
+  transform: translate(10px, 8px) rotate(2deg);
+}
+.halftone--plate.is-blue::before { background-position: 0 0, 0 0; }
+.halftone--plate.is-yellow::before {
+  background:
+    radial-gradient(circle at center, #000 0, #000 calc(var(--ht) * 1.6px + 0.4px), #fff calc(var(--ht) * 1.6px + 1.6px)) 0 0 / var(--ht-size) var(--ht-size),
+    radial-gradient(circle at 0% 100%, #000 0%, #fff 75%);
+  background-blend-mode: screen;
+}
+.ht-hover:hover .halftone--plate.is-blue,
+.ht-hover:focus-within .halftone--plate.is-blue { transform: rotate(-4.5deg); }
+.ht-hover:hover .halftone--plate.is-yellow,
+.ht-hover:focus-within .halftone--plate.is-yellow { transform: translate(14px, 10px) rotate(3.5deg); }
+[data-theme="dark"] .halftone--plate { opacity: 0.55; }
+@media (prefers-reduced-motion: reduce) { .halftone--plate { transition: none; } }
