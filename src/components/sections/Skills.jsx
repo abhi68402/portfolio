@@ -17,8 +17,7 @@ const receiptsFor = (skill) => (proof[skill] || []).map((r) => ({ ...r, p: r.pro
 
 export default function Skills() {
   const [skill, setSkill] = useState("PyTorch");
-  const [more, setMore] = useState(false);
-  const moreId = useId();
+  const uid = useId();
   const receipts = receiptsFor(skill);
   const [tab, setTab] = useState(skillGroups[0].id);
   const tabsRef = useRef(null);
@@ -61,7 +60,7 @@ export default function Skills() {
     e.preventDefault();
     const next = skillGroups[(n + skillGroups.length) % skillGroups.length];
     setTab(next.id);
-    tabsRef.current?.querySelector(`#${CSS.escape(`${moreId}-tab-${next.id}`)}`)?.focus();
+    tabsRef.current?.querySelector(`#${CSS.escape(`${uid}-tab-${next.id}`)}`)?.focus();
   };
   const active = skillGroups.find((g) => g.id === tab);
 
@@ -101,9 +100,9 @@ export default function Skills() {
                 key={g.id}
                 type="button"
                 role="tab"
-                id={`${moreId}-tab-${g.id}`}
+                id={`${uid}-tab-${g.id}`}
                 aria-selected={on}
-                aria-controls={`${moreId}-panel`}
+                aria-controls={`${uid}-panel`}
                 tabIndex={on ? 0 : -1}
                 onClick={() => setTab(g.id)}
                 className={`min-h-11 rounded-full border px-3.5 text-sm font-medium transition-colors ${on ? "border-ink bg-hl text-ink shadow-[2px_2px_0_var(--ink)]" : "border-line-strong bg-card-2 text-muted hover:text-ink"} ${g.core && !on ? "!text-blue" : ""}`}
@@ -113,7 +112,7 @@ export default function Skills() {
             );
           })}
         </div>
-        <div role="tabpanel" id={`${moreId}-panel`} aria-labelledby={`${moreId}-tab-${active.id}`} tabIndex={0} className="mt-3 min-h-[6rem] rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue">
+        <div role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-tab-${active.id}`} tabIndex={0} className="mt-3 min-h-[6rem] rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue">
           {active.core && <p className="hud-label mb-2 !text-[0.68rem] !text-muted">Core focus</p>}
           {chips(active)}
         </div>
@@ -200,23 +199,14 @@ export default function Skills() {
         <p className="hud-label">Strengths</p>
         <p className="font-hand text-xl leading-none text-red">what projects taught me</p>
       </div>
-      <ul id={moreId} className="mt-3 flex flex-1 flex-col justify-between gap-3">
-        {strengths.map((st, i) => (
-          <li key={st.title} className={`border-l-2 border-hl pl-3 ${!more && i >= 2 ? "max-sm:hidden" : ""}`}>
+      <ul className="mt-3 flex flex-1 flex-col justify-between gap-3">
+        {strengths.map((st) => (
+          <li key={st.title} className="border-l-2 border-hl pl-3">
             <span className="block font-serif text-base font-semibold leading-snug">{st.title}</span>
             <span className="block text-sm leading-snug text-muted">{st.text}</span>
           </li>
         ))}
       </ul>
-      <button
-        type="button"
-        aria-expanded={more}
-        aria-controls={moreId}
-        onClick={() => setMore((v) => !v)}
-        className="-ml-1 mt-1 flex min-h-11 items-center self-start px-1 text-sm font-medium text-muted hover:text-ink sm:hidden"
-      >
-        {more ? "Show less ↑" : "Show more ↓"}
-      </button>
     </div>
   );
 
