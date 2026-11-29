@@ -26,6 +26,12 @@ export default function Footer({ onTerminal }) {
             >
               {VERSION}
             </a>
+            <span className="bg-credit">
+              Background:{" "}
+              <a href="https://x.com/alimdesigner_" target="_blank" rel="noreferrer" className="underline decoration-dotted underline-offset-2 hover:text-blue">
+                @alimdesigner_
+              </a>
+            </span>
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <p className="hud-label flex items-center gap-2">
