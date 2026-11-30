@@ -4,7 +4,10 @@ import { createRoot } from "react-dom/client";
 import "@fontsource-variable/jetbrains-mono";
 import "./index.css";
 import { Analytics } from "@vercel/analytics/react";
+import { injectSpeedInsights } from "@vercel/speed-insights";
 import App from "./App.jsx";
+
+injectSpeedInsights();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
