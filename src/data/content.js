@@ -300,7 +300,14 @@ export const certifications = [
 //   date:      "YYYY-MM" the comment was posted
 //   about:     which project it's about (matches a project title), optional
 // Leave this array empty ([]) to hide the section and its nav link.
-export const transmissions = [];
+export const transmissions = [
+  { quote: "This is crazy high effort", author: "Scary_Telephone8337", subreddit: "Visakhapatnam", url: "https://www.reddit.com/r/Visakhapatnam/comments/1xyqyp3/comment/19t0yx49ey7et/", date: "2026-11", about: "Vyu" },
+  { quote: "Dude it's amazing and I really like it", author: "FirmFootball8314", subreddit: "ProgrammingBondha", url: "https://www.reddit.com/r/ProgrammingBondha/comments/1xyg0k7/comment/19ss3i0ma7uwz/", date: "2026-11", about: "Vyu" },
+  { quote: "Good idea. Particularly in movie mad country like ours.", author: "Spare_Connection_918", subreddit: "hyderabad", url: "https://www.reddit.com/r/hyderabad/comments/1xrivl4/comment/19sczld6cj5ph/", date: "2026-11", about: "Vyu" },
+  { quote: "Really a fun idea! Great job", author: "Reasonable_Wall_4778", subreddit: "ProgrammingBondha", url: "https://www.reddit.com/r/ProgrammingBondha/comments/1xyg0k7/comment/19sv7r1lxrbya/", date: "2026-11", about: "Vyu" },
+  { quote: "waiting for many more theatres to come", author: "Agile_Ad4665", subreddit: "hyderabad", url: "https://www.reddit.com/r/hyderabad/comments/1xyfv4q/comment/19srorb8vd4as/", date: "2026-11", about: "Vyu" },
+  { quote: "Woahhhh crazyy bro", author: "Available_Button_283", subreddit: "Visakhapatnam", url: "https://www.reddit.com/r/Visakhapatnam/comments/1xyqyp3/comment/19t2xxovri0w4/", date: "2026-11", about: "Vyu" },
+];
 
 // Navbar + section order. Each section is a "log entry" in the mission notebook.
 // Codes are numbered in order, so a hidden section doesn't leave a gap.

@@ -75,7 +75,7 @@ function Transmission({ t, i }) {
         <blockquote ref={ref} cite={t.url} className="relative flex-1 px-5 pb-4 pt-6">
           <span aria-hidden="true" className="absolute left-3 top-0 font-serif text-5xl leading-none text-hl">“</span>
           <p className="sr-only">{t.quote}</p>
-          <p aria-hidden="true" className="relative whitespace-pre-line font-serif text-lg leading-snug text-ink">{shown}</p>
+          <p aria-hidden="true" className={`relative whitespace-pre-line font-serif leading-snug text-ink ${t.quote.length < 45 ? "text-2xl" : "text-xl"}`}>{shown}</p>
         </blockquote>
         <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 px-5 pb-4 text-sm">
           <a href={t.url} target="_blank" rel="noreferrer" className="squiggle font-medium text-blue" aria-label={`u/${t.author} on r/${t.subreddit}: view the comment on Reddit`}>
