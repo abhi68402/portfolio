@@ -2,7 +2,6 @@
 //  ALL SITE CONTENT LIVES HERE.
 //  Edit text, links, skills, projects, experience and certifications in this
 //  file only. Components read from it, so you never need to touch them.
-//  Lines marked  // TODO  are placeholders for you to replace.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const profile = {
@@ -25,12 +24,12 @@ export const profile = {
     github: "https://github.com/abhi68402",
     linkedin: "https://www.linkedin.com/in/harshit-abhinav-29ba54232/",
   },
-  resume: `${import.meta.env.BASE_URL}resume/Harshit_Abhinav_Resume.pdf`, // drop your PDF at public/resume/
+  resume: `${import.meta.env.BASE_URL}resume/Harshit_Abhinav_Resume.pdf`, // file lives in public/resume/
   status: "Graduated 2026 · open to full-time roles",
-  // The contact form sends from the page. With formspreeId "" it uses FormSubmit
-  // (free, no signup): the FIRST message sends an "Activate form" email to the
-  // address above; click it once and every later message arrives normally.
-  // Prefer Formspree? Create a free form at formspree.io and paste its ID here.
+  // The contact form posts to /api/contact (Resend) first. If that fails and
+  // formspreeId is "", it falls back to FormSubmit (free, no signup), whose FIRST
+  // message sends an "Activate form" email to the address above.
+  // Prefer Formspree as the fallback? Create a free form at formspree.io and paste its ID here.
   formspreeId: "",
 };
 
@@ -81,7 +80,6 @@ export const skillGroups = [
   ] },
 ];
 
-// Shown in the Skills section as "currently learning". TODO: edit to match what you're actually exploring.
 // "Strengths" card in the Skills section: how I work on projects and what
 // they taught me. Personal skills, in my own words.
 export const strengths = [
@@ -92,14 +90,15 @@ export const strengths = [
   { title: "Thinking about the user", text: "Vyu began with a real seat-map frustration, accessible from day one." },
 ];
 
+// Shown in the Skills section as "Currently learning".
 export const learning = ["LLMs & RAG", "Model deployment (MLOps)", "Transformers for vision"];
 
-// The "now building" tile in the hero. Update it whenever you like.
 // The "Graduated and open to work" line at the top of the About section.
 export const rightNow = {
   lookingFor: "Full-time roles in AI / ML or software engineering",
 };
 
+// The "now building" tile in the hero. Update it whenever you like.
 export const nowBuilding = { title: "Sigrun", what: "a RISC-V kernel that makes AI agents ask before they act", progress: 62 };
 
 // "By the numbers" tile in the hero: real figures from the projects.
@@ -122,8 +121,8 @@ export const projectFilters = [
 ];
 
 // status: "LIVE" | "SHIPPED" | "R&D"   ·   featured: shown larger at the top
-// `photo` is the image name in public/photos (built by `npm run images`): vyu is a real screenshot,
-// the rest are generated covers. TODO: swap in your own screenshots (see scripts/optimize-images.mjs).
+// `photo` is the image name in public/photos (built by `npm run images`). All six are illustrated
+// covers; to use a real screenshot instead, see scripts/optimize-images.mjs.
 export const projects = [
   {
     id: "vyu",

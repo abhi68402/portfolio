@@ -34,7 +34,7 @@ npm run preview
 
 ## 2. Edit your content (no React knowledge needed)
 
-Almost everything lives in **`src/data/content.js`**. Search it for `TODO` to find the placeholders.
+Almost everything lives in **`src/data/content.js`**.
 
 | What | Where in `content.js` |
 | --- | --- |
@@ -46,15 +46,15 @@ Almost everything lives in **`src/data/content.js`**. Search it for `TODO` to fi
 | Hero "By the numbers" figures | `stats` |
 | "Strengths" (personal skills) in the Skills section | `strengths` |
 | Which project proves each skill (receipts) | `src/data/proof.js` |
-| Projects (add, remove, reorder; `featured: true` gets tape; `note` is the red-pen scribble; `photo` names an optional screenshot, currently unused) | `projects` |
+| Projects (add, remove, reorder; `featured: true` gets tape; `note` is the red-pen scribble; `photo` names the cover used in the About photo pile) | `projects` |
 | Internships and jobs | `experience` |
 | Certifications (set to `[]` to hide the section) | `certifications` |
 | Navbar labels and stage names | `sections` |
 
-**Other things to replace:**
+**Other things you can change:**
 
-- **Resume:** put your PDF at `public/resume/Harshit_Abhinav_Resume.pdf` (same name, overwrite the placeholder).
-- **Contact form:** by default it opens the visitor's email app. To receive messages directly, make a free form at [formspree.io](https://formspree.io), copy the ID (the part after `/f/`), and paste it into `profile.formspreeId`.
+- **Resume:** the PDF lives at `public/resume/Harshit_Abhinav_Resume.pdf`. To update it, overwrite that file and keep the same name.
+- **Contact form:** sends through `/api/contact` (see [Contact form](#contact-form) below). The fallback is FormSubmit; to use Formspree instead, make a free form at [formspree.io](https://formspree.io), copy the ID (the part after `/f/`), and paste it into `profile.formspreeId`.
 - **Photos:** originals live in `assets-src/photos/` (`hero`, `fun`). Replace one with the same name, then run `npm run images` to rebuild the compressed versions and the link-preview image.
 - **Project photos:** these appear in the About section's project photo pile. All six (`vyu`, `sigrun`, `clearsight`, `ecobin`, `nasa-rul`, `hyd-days`) are illustrated covers drawn in `scripts/project-covers.mjs` (tagged "Illustration"). The real screenshots/photos live in `assets-src/projects/real/`; to use one (or your own image) instead of a cover, save it as `assets-src/projects/<project id>.png`, then run `npm run images`. Each project's `photo` field in `content.js` names the output (`proj-<id>`).
 - **Your URL:** the site lives at `https://www.abhinavdev.site/` (Vercel; `abhinavdev.site` redirects to `www`). To change domains, replace the URL in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
