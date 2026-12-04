@@ -4,7 +4,7 @@ import useDeck from "../../hooks/useDeck";
 import SectionFrame from "../layout/SectionFrame";
 import DeckNav from "../ui/DeckNav";
 
-// LOG ENTRY 05 · Flight record. A dashed flight path with a little rocket
+// LOG ENTRY 06 · Flight record. A dashed flight path with a little rocket
 // that climbs along it as you scroll through the entries.
 export default function Experience() {
   const [progress, setProgress] = useState(0);

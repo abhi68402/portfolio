@@ -24,7 +24,7 @@ async function share(p) {
 }
 
 // The full write-up for one project, opened by "Read more".
-export default function ProjectModal({ project: p, onClose }) {
+export default function ProjectModal({ project: p, onClose, onDemo }) {
   return (
     <Modal onClose={onClose} labelledBy="project-modal-title" className="max-w-2xl">
       <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-card/95 px-5 py-3 backdrop-blur">
@@ -65,6 +65,11 @@ export default function ProjectModal({ project: p, onClose }) {
 
         <div className="mt-7 flex flex-wrap gap-2">
           {p.github && <IconLink href={p.github} label={`${p.title} source code on GitHub`}>View source on GitHub</IconLink>}
+          {onDemo && (
+            <button type="button" onClick={onDemo} className="rounded-lg border-2 border-blue px-2.5 py-1 text-xs font-semibold text-blue transition hover:bg-blue/10">
+              ▶ Try it here
+            </button>
+          )}
           {p.demo && <IconLink href={p.demo} label={`${p.title} live demo`} accent>Open live demo ↗</IconLink>}
           <button
             type="button"

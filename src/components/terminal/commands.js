@@ -5,6 +5,7 @@
 //   { image, alt }                        a picture
 // Commands can also return an `action` the terminal performs (clear, exit, game…).
 import { profile, about, skillGroups, projects, sections } from "../../data/content";
+import { ask, looksLikeQuestion } from "./ask";
 
 const pad = (s, n) => String(s).padEnd(n, " ");
 
@@ -16,6 +17,10 @@ export const commands = {
       ...visible().map(([name, c]) => `  ${pad(name, 10)} ${c.desc}`),
       { text: "Tip: ↑/↓ for history, Tab to autocomplete. There may be hidden ones…", tone: "muted" },
     ],
+  },
+  ask: {
+    desc: "ask anything, e.g. ask what did you build with three.js?",
+    run: (args) => ask(args.join(" ")),
   },
   about: {
     desc: "who is this?",
@@ -101,6 +106,8 @@ export function runCommand(input) {
   const [name, ...args] = input.trim().split(/\s+/);
   if (!name) return { lines: [] };
   const cmd = commands[name.toLowerCase()];
+  // Plain questions ("have you led a team?") go to ask, so nobody has to learn the syntax.
+  if (!cmd && looksLikeQuestion(input)) return { lines: ask(input) };
   if (!cmd) {
     return { lines: [{ text: `'${name}' isn't a command I know, but I like the curiosity. Type 'help' to see what I can do.`, tone: "muted" }] };
   }

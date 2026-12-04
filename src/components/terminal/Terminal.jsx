@@ -8,14 +8,15 @@ import { complete, runCommand } from "./commands";
 const BOOT = [
   { text: "MISSION CONSOLE v3 · comms online", tone: "accent" },
   { text: `Connected to ${profile.name}'s portfolio.`, tone: "muted" },
-  "Type 'help' to see commands. Press Esc or ` to close.",
+  "Ask me anything about Harshit's work, e.g. what did you build with three.js?",
+  { text: "Type 'help' for commands. Press Esc or ` to close.", tone: "muted" },
 ];
 
 // Retro amber-on-black terminal overlay (the easter egg).
 // It always looks the same regardless of light/dark theme, on purpose.
-export default function Terminal({ onClose, onGame }) {
+export default function Terminal({ onClose, onGame, initial = "" }) {
   const [lines, setLines] = useState(BOOT);
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState(initial);
   const [history, setHistory] = useState([]);
   const [hIndex, setHIndex] = useState(-1);
   const inputRef = useRef(null);

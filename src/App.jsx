@@ -6,6 +6,7 @@ import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
 import Skills from "./components/sections/Skills";
 import Projects from "./components/sections/Projects";
+import MissionLog from "./components/sections/MissionLog";
 import Experience from "./components/sections/Experience";
 import Certifications from "./components/sections/Certifications";
 import Contact from "./components/sections/Contact";
@@ -14,6 +15,8 @@ import Starfield from "./components/notebook/Starfield";
 import Lamp from "./components/fun/Lamp";
 import Rocket from "./components/fun/Rocket";
 import { useVisitorReactions } from "./components/fun/useVisitorReactions";
+import RecruiterView from "./components/sections/RecruiterView";
+import { useRecruiter } from "./hooks/useRecruiter";
 
 const loadFeatures = () => import("./motion-features.js").then((mod) => mod.default);
 
@@ -23,9 +26,12 @@ const Terminal = lazy(() => import("./components/terminal/Terminal"));
 
 export default function App() {
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [terminalInput, setTerminalInput] = useState("");
+  const [recruiter, setRecruiter] = useRecruiter();
   useVisitorReactions();
 
-  const openTerminal = useCallback(() => setTerminalOpen(true), []);
+  const openTerminal = useCallback(() => { setTerminalInput(""); setTerminalOpen(true); }, []);
+  const openAsk = useCallback(() => { setTerminalInput("ask "); setTerminalOpen(true); }, []);
   const closeTerminal = useCallback(() => setTerminalOpen(false), []);
 
   // Backtick (`) toggles the secret terminal, unless you're typing in a form field.
@@ -36,6 +42,7 @@ export default function App() {
       const typing = el.closest?.("input, textarea, select, [contenteditable='true']");
       if (typing && !el.dataset.terminalInput) return;
       e.preventDefault();
+      setTerminalInput("");
       setTerminalOpen((o) => !o);
     };
     window.addEventListener("keydown", onKey);
@@ -47,24 +54,31 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <LazyMotion features={loadFeatures} strict>
         <Starfield />
-        <Lamp />
-        <Navbar />
-        <main id="main">
-          <Hero />
-          <About />
-          <Skills />
-          <Projects />
-          <Experience />
-          <Certifications />
-          <Contact />
-        </main>
-        <Footer onTerminal={openTerminal} />
+        <Navbar onAsk={openAsk} recruiter={recruiter} onRecruiter={setRecruiter} />
+        {recruiter ? (
+          <RecruiterView onExit={() => setRecruiter(false)} />
+        ) : (
+          <>
+            <Lamp />
+            <main id="main">
+              <Hero />
+              <About />
+              <Skills />
+              <Projects />
+              <MissionLog />
+              <Experience />
+              <Certifications />
+              <Contact />
+            </main>
+            <Footer onTerminal={openTerminal} />
+            <Rocket />
+          </>
+        )}
 
         <Toasts />
-        <Rocket />
         <Suspense fallback={null}>
           <AnimatePresence>
-            {terminalOpen && <Terminal key="term" onClose={closeTerminal} onGame={() => {}} />}
+            {terminalOpen && <Terminal key="term" initial={terminalInput} onClose={closeTerminal} onGame={() => {}} />}
           </AnimatePresence>
         </Suspense>
       </LazyMotion>
