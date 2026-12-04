@@ -2,7 +2,7 @@
 // Everything it can say is built from content.js (and the mission log), split into small
 // facts, and matched with a BM25 keyword search plus a few synonyms. No AI service and
 // no network: if the answer isn't on the site, it says so instead of guessing.
-import { about, certifications, experience, learning, profile, projects, rightNow, skillGroups, strengths } from "../../data/content";
+import { about, certifications, experience, learning, profile, projects, rightNow, skillGroups, strengths, transmissions } from "../../data/content";
 import { posts } from "../../data/log";
 
 const STOP = new Set("a an and are as at be been by can could did do does for from had has have he her his how i if in into is it its me my of on or our she so that the their them then there these they this to was we were what when where which who whom whose why will with would you your yours about any anything tell show give list use used using".split(" "));
@@ -68,6 +68,7 @@ function buildFacts() {
   }
   f.push({ kind: "list", title: "All projects", text: "project list all portfolio", say: [`${projects.length} projects: ${projects.map((p) => `${p.title} (${p.status})`).join(", ")}.`], link: "/#projects", linkText: "→ see them all: /#projects", weight: 0.9 });
   f.push({ kind: "list", title: "All jobs", text: "job list all", say: experience.map((e) => `${e.role}, ${e.org} (${e.period}).`), weight: 0.9 });
+  if (transmissions.length) f.push({ kind: "list", title: "What people said", text: `testimonial testimonials review reviews feedback people say said think reddit comment comments ${[...new Set(transmissions.map((t) => t.about))].join(" ")}`, say: transmissions.slice(0, 3).map((t) => `"${t.quote}" (u/${t.author} on r/${t.subreddit})`), link: "/#transmissions", linkText: "→ all of them: /#transmissions", weight: 1.2 });
   if (certifications.length) f.push({ kind: "list", title: "Certifications", text: "cert list all", say: [`Certifications: ${certifications.map((c) => `${c.name} (${c.issuer})`).join(", ")}.`], weight: 1.3 });
   for (const e of experience) {
     f.push({ kind: "job", title: e.org, text: `${e.role} ${e.org} ${e.period} job ${e.bullets.join(" ")}`, say: [`${e.role} at ${e.org} (${e.period}${e.location ? `, ${e.location}` : ""}).`, ...e.bullets.slice(0, 2)] });

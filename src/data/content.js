@@ -291,14 +291,36 @@ export const certifications = [
   { name: "PepsiCo Job Simulation", issuer: "PepsiCo", badge: "PEP", focus: "Continuous integration and deployment (CI/CD) practices", year: "", url: "" },
 ];
 
-// Navbar + section order. Each section is a "log entry" in the mission notebook.
-export const sections = [
-  { id: "hero", code: "01", label: "Home", codename: "Mission brief" },
-  { id: "about", code: "02", label: "About", codename: "Crew profile" },
-  { id: "skills", code: "03", label: "Skills", codename: "Toolkit" },
-  { id: "projects", code: "04", label: "Projects", codename: "Missions flown" },
-  { id: "log", code: "05", label: "Log", codename: "Mission log" },
-  { id: "experience", code: "06", label: "Experience", codename: "Flight record" },
-  { id: "certifications", code: "07", label: "Certs", codename: "Badges" },
-  { id: "contact", code: "08", label: "Contact", codename: "Radio" },
+// Incoming transmissions: real comments other people left on my Reddit posts.
+// Copy each comment WORD FOR WORD (typos included) and link the comment itself.
+//   quote:     the comment text, exactly as written
+//   author:    Reddit username without "u/"
+//   subreddit: without "r/"
+//   url:       the comment's permalink (… > Share > Copy link on the comment)
+//   date:      "YYYY-MM" the comment was posted
+//   about:     which project it's about (matches a project title), optional
+// Leave this array empty ([]) to hide the section and its nav link.
+export const transmissions = [
+  { quote: "This is crazy high effort", author: "Scary_Telephone8337", subreddit: "Visakhapatnam", url: "https://www.reddit.com/r/Visakhapatnam/comments/1xyqyp3/comment/19t0yx49ey7et/", date: "2026-11", about: "Vyu" },
+  { quote: "Dude it's amazing and I really like it", author: "FirmFootball8314", subreddit: "ProgrammingBondha", url: "https://www.reddit.com/r/ProgrammingBondha/comments/1xyg0k7/comment/19ss3i0ma7uwz/", date: "2026-11", about: "Vyu" },
+  { quote: "Good idea. Particularly in movie mad country like ours.", author: "Spare_Connection_918", subreddit: "hyderabad", url: "https://www.reddit.com/r/hyderabad/comments/1xrivl4/comment/19sczld6cj5ph/", date: "2026-11", about: "Vyu" },
+  { quote: "Really a fun idea! Great job", author: "Reasonable_Wall_4778", subreddit: "ProgrammingBondha", url: "https://www.reddit.com/r/ProgrammingBondha/comments/1xyg0k7/comment/19sv7r1lxrbya/", date: "2026-11", about: "Vyu" },
+  { quote: "waiting for many more theatres to come", author: "Agile_Ad4665", subreddit: "hyderabad", url: "https://www.reddit.com/r/hyderabad/comments/1xyfv4q/comment/19srorb8vd4as/", date: "2026-11", about: "Vyu" },
+  { quote: "Woahhhh crazyy bro", author: "Available_Button_283", subreddit: "Visakhapatnam", url: "https://www.reddit.com/r/Visakhapatnam/comments/1xyqyp3/comment/19t2xxovri0w4/", date: "2026-11", about: "Vyu" },
 ];
+
+// Navbar + section order. Each section is a "log entry" in the mission notebook.
+// Codes are numbered in order, so a hidden section doesn't leave a gap.
+export const sections = [
+  { id: "hero", label: "Home", codename: "Mission brief" },
+  { id: "about", label: "About", codename: "Crew profile" },
+  { id: "skills", label: "Skills", codename: "Toolkit" },
+  { id: "projects", label: "Projects", codename: "Missions flown" },
+  { id: "transmissions", label: "Signals", codename: "Incoming transmissions", show: transmissions.length > 0 },
+  { id: "log", label: "Log", codename: "Mission log" },
+  { id: "experience", label: "Experience", codename: "Flight record" },
+  { id: "certifications", label: "Certs", codename: "Badges", show: certifications.length > 0 },
+  { id: "contact", label: "Contact", codename: "Radio" },
+]
+  .filter((s) => s.show !== false)
+  .map(({ show, ...s }, i) => ({ ...s, code: String(i + 1).padStart(2, "0") }));
