@@ -5,6 +5,15 @@ import { profile } from "../../data/content";
 // ">_" button that is the hidden way into the terminal.
 const VERSION = "v5 · notebook edition";
 
+// `curl -sL abhinavdev.site` prints a business card (vercel.json sends terminals to /card.txt).
+const CURL = "curl -sL abhinavdev.site";
+async function copyCurl() {
+  try {
+    await navigator.clipboard.writeText(CURL);
+    window.dispatchEvent(new CustomEvent("toast", { detail: { icon: "⌨️", text: "Copied. Paste it into any terminal." } }));
+  } catch { /* clipboard blocked: the command is right there to select */ }
+}
+
 export default function Footer({ onTerminal }) {
   return (
     <footer className="border-t border-dashed border-line-strong">
@@ -45,6 +54,17 @@ export default function Footer({ onTerminal }) {
                 className="rounded border border-transparent px-1.5 py-0.5 text-muted opacity-60 transition hover:border-line-strong hover:text-accent hover:opacity-100"
               >
                 &gt;_
+              </button>
+            </p>
+            <p className="hud-label">
+              or from your own terminal:{" "}
+              <button
+                type="button"
+                onClick={copyCurl}
+                title="Copy, then paste into a terminal"
+                className="rounded border border-line-strong px-1.5 py-0.5 normal-case tracking-normal text-accent transition hover:border-blue hover:text-blue"
+              >
+                {CURL}
               </button>
             </p>
           </div>
