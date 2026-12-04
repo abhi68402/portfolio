@@ -5,7 +5,7 @@ import StatusChip from "./StatusChip";
 
 // One project as an index card pinned in the notebook: problem → solution,
 // the tech used, links, a red-pen margin note, and "Read more" for details.
-const ProjectCard = forwardRef(function ProjectCard({ project: p, index, onOpen }, ref) {
+const ProjectCard = forwardRef(function ProjectCard({ project: p, index, onOpen, onDemo }, ref) {
   // Mobile deck only: cards show a short teaser; this opens the rest in place.
   const [more, setMore] = useState(false);
   const moreId = useId();
@@ -56,6 +56,16 @@ const ProjectCard = forwardRef(function ProjectCard({ project: p, index, onOpen 
           className="mt-3 -ml-1 flex min-h-11 items-center self-start px-1 text-sm font-medium text-muted hover:text-ink md:hidden"
         >
           {more ? "Show less ↑" : "Show more ↓"}
+        </button>
+      )}
+
+      {onDemo && (
+        <button
+          type="button"
+          onClick={onDemo}
+          className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border-2 border-dashed border-blue bg-blue/5 px-3 py-2 text-sm font-semibold text-blue transition hover:bg-blue/10"
+        >
+          <span aria-hidden="true">▶</span> Try it here: sit in a seat in 3D
         </button>
       )}
 

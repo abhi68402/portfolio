@@ -412,3 +412,10 @@ body {
 .ht-hover:focus-within .halftone--plate.is-yellow { transform: translate(14px, 10px) rotate(3.5deg); }
 [data-theme="dark"] .halftone--plate { opacity: 0.55; }
 @media (prefers-reduced-motion: reduce) { .halftone--plate { transition: none; } }
+
+/* Live telemetry (sections/NowPanel.jsx): Letterboxd-style gold stars */
+.stars { color: #a86f00; }
+[data-theme="dark"] .stars { color: #ffd166; }
+/* Vyu demo seat labels in night mode */
+[data-theme="dark"] .dark-good { color: #8ce99a; border-color: #8ce99a; }
+[data-theme="dark"] .dark-ok { color: #ffc078; border-color: #ffc078; }

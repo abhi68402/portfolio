@@ -8,6 +8,7 @@ import Sketch from "../notebook/Sketch";
 import Button from "../ui/Button";
 import Photo from "../ui/Photo";
 import HeroTiles from "./HeroTiles";
+import NowPanel from "./NowPanel";
 
 // LOG ENTRY 01 · Mission brief. Everything a recruiter needs is on this first
 // screen: name, roles, one-liner, resume, projects. Then three small toys.
@@ -43,6 +44,7 @@ export default function Hero() {
       </div>
 
       <HeroTiles />
+      <NowPanel />
     </section>
   );
 }
