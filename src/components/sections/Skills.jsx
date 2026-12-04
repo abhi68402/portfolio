@@ -128,16 +128,22 @@ export default function Skills() {
       <MarginNote arrow="down" className="absolute -top-12 right-6 hidden sm:inline-flex">click a ↗ skill</MarginNote>
     </div>
   );
-  // Phone-only receipt footer: totals built from existing data (skill level, project status/year, tech tags).
+  // Phone-only paper-receipt extras, all built from existing data: shop header
+  // (name, location), item count, skill level, a status stamp (project status + year),
+  // tech tags and a barcode. Desktop keeps the plain card.
   const level = skillGroups.flatMap((g) => g.skills).find((s) => s.name === skill)?.level;
   const stack = [...new Set(receipts.flatMap(({ p }) => p.tech || []))].filter((t) => t !== skill).slice(0, 6);
+  // one-line receipts leave a gap, so they get a status stamp; longer ones are already full
+  const stamp = receipts.length === 1 && receipts[0].p.status ? receipts[0].p : null;
   const totals = [
     ["Items", String(receipts.length).padStart(2, "0")],
     ...(level ? [["Skill level", `${level}/100`]] : []),
-    ...receipts.slice(0, 1).filter(({ p }) => p.status).map(({ p }) => ["Status", `${p.status} ${p.year || ""}`.trim()]),
   ];
   const receiptCard = (
-    <div className="card deck-card tape flex flex-col p-4 sm:p-6" aria-live="polite">
+    <div className="card deck-card tape receipt flex flex-col p-4 sm:p-6" aria-live="polite">
+      <p className="mb-3 border-b-2 border-dashed border-line-strong pb-2 text-center font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted md:hidden">
+        <span className="font-semibold text-ink">{profile.name}</span> · {profile.location.split(",")[0]}
+      </p>
       <p className="hud-label">Receipt</p>
       <h3 className="mt-1 font-serif text-2xl font-semibold">{skill}</h3>
       <AnimatePresence mode="popLayout" initial={false}>
@@ -163,7 +169,16 @@ export default function Skills() {
           ))}
         </m.ul>
       </AnimatePresence>
-      <div className="mt-auto pt-5 md:hidden">
+      {/* the stamp sits in whatever space the card has left, so short receipts don't look empty */}
+      {stamp && (
+        <div className="flex min-h-16 flex-1 items-center justify-center py-3 md:hidden">
+          <p className="receipt-stamp -rotate-6 rounded-md border-[3px] border-double border-red px-4 py-1 text-center font-mono text-base font-bold uppercase tracking-[0.25em] text-red">
+            {stamp.status}
+            {stamp.year && <span className="block text-[0.65rem] font-semibold tracking-[0.3em]">{stamp.year}</span>}
+          </p>
+        </div>
+      )}
+      <div className="mt-auto pt-4 md:hidden">
         <dl className="border-t-2 border-dashed border-line-strong pt-3 font-mono text-sm">
           {totals.map(([k, v]) => (
             <div key={k} className="flex items-baseline gap-2 py-0.5">
@@ -178,8 +193,8 @@ export default function Skills() {
             {stack.map((t) => <li key={t} className="rounded-md border border-dashed border-line-strong px-2 py-0.5 font-mono text-xs text-muted">{t}</li>)}
           </ul>
         )}
-        <div aria-hidden="true" className="mt-5 h-9 opacity-70" style={{ backgroundImage: "repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 9px, var(--ink) 9px 12px, transparent 12px 14px)" }} />
-        <p className="mt-2 text-center font-mono text-xs uppercase tracking-[0.2em] text-muted">Thank you · keep this receipt</p>
+        <div aria-hidden="true" className="mt-4 h-9 opacity-70" style={{ backgroundImage: "repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 9px, var(--ink) 9px 12px, transparent 12px 14px)" }} />
+        <p className="mt-2 text-center font-mono text-xs uppercase tracking-[0.12em] text-muted">Thank you · keep this receipt</p>
       </div>
     </div>
   );

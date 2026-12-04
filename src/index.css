@@ -316,6 +316,19 @@ body {
   @media (prefers-reduced-motion: reduce) { .deck { scroll-behavior: auto; } }
 }
 
+/* Skills "Receipt" card (phones): a till roll with a torn bottom edge. The
+   teeth are filled with the card colour so they work in both themes. */
+@media (max-width: 767.98px) {
+  .receipt { border-bottom-color: transparent; border-bottom-left-radius: 0; border-bottom-right-radius: 0; margin-bottom: 8px; }
+  .receipt::after {
+    content: ""; position: absolute; left: -1px; right: -1px; bottom: -8px; height: 8px;
+    background: conic-gradient(from -45deg at 50% 100%, var(--card) 90deg, transparent 0) 0 0 / 16px 8px repeat-x;
+    filter: drop-shadow(0 1px 0 var(--line));
+  }
+  .receipt-stamp { opacity: 0.85; mix-blend-mode: multiply; }
+  [data-theme="dark"] .receipt-stamp { mix-blend-mode: normal; }
+}
+
 /* Skills group tabs (phones) wrap into chips inside the deck card: a sideways
    strip there would fight the deck's own swipe. */
 @media (max-width: 767.98px) {
