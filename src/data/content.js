@@ -291,14 +291,29 @@ export const certifications = [
   { name: "PepsiCo Job Simulation", issuer: "PepsiCo", badge: "PEP", focus: "Continuous integration and deployment (CI/CD) practices", year: "", url: "" },
 ];
 
+// Incoming transmissions: real comments other people left on my Reddit posts.
+// Copy each comment WORD FOR WORD (typos included) and link the comment itself.
+//   quote:     the comment text, exactly as written
+//   author:    Reddit username without "u/"
+//   subreddit: without "r/"
+//   url:       the comment's permalink (… > Share > Copy link on the comment)
+//   date:      "YYYY-MM" the comment was posted
+//   about:     which project it's about (matches a project title), optional
+// Leave this array empty ([]) to hide the section and its nav link.
+export const transmissions = [];
+
 // Navbar + section order. Each section is a "log entry" in the mission notebook.
+// Codes are numbered in order, so a hidden section doesn't leave a gap.
 export const sections = [
-  { id: "hero", code: "01", label: "Home", codename: "Mission brief" },
-  { id: "about", code: "02", label: "About", codename: "Crew profile" },
-  { id: "skills", code: "03", label: "Skills", codename: "Toolkit" },
-  { id: "projects", code: "04", label: "Projects", codename: "Missions flown" },
-  { id: "log", code: "05", label: "Log", codename: "Mission log" },
-  { id: "experience", code: "06", label: "Experience", codename: "Flight record" },
-  { id: "certifications", code: "07", label: "Certs", codename: "Badges" },
-  { id: "contact", code: "08", label: "Contact", codename: "Radio" },
-];
+  { id: "hero", label: "Home", codename: "Mission brief" },
+  { id: "about", label: "About", codename: "Crew profile" },
+  { id: "skills", label: "Skills", codename: "Toolkit" },
+  { id: "projects", label: "Projects", codename: "Missions flown" },
+  { id: "transmissions", label: "Signals", codename: "Incoming transmissions", show: transmissions.length > 0 },
+  { id: "log", label: "Log", codename: "Mission log" },
+  { id: "experience", label: "Experience", codename: "Flight record" },
+  { id: "certifications", label: "Certs", codename: "Badges", show: certifications.length > 0 },
+  { id: "contact", label: "Contact", codename: "Radio" },
+]
+  .filter((s) => s.show !== false)
+  .map(({ show, ...s }, i) => ({ ...s, code: String(i + 1).padStart(2, "0") }));
