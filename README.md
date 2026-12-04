@@ -106,8 +106,7 @@ src/
 
 ### Fun bits
 
-- **Live telemetry** (`sections/NowPanel.jsx`, under the hero tiles): my latest Letterboxd film, my latest public GitHub commit and Vyu's visitors over the last 30 days, fetched by `api/now.js` and cached at Vercel's edge for 10 minutes. Each channel falls back to a plain link if its source is down. See [Live telemetry](#live-telemetry) for the one setting it needs.
-- **Try Vyu here** (`components/vyu/`): the Vyu card's "Try it here" button opens a small three.js hall. Pick a seat on the map (or a quick pick like "Front row") and the view glides to that seat; the score and reasons are Vyu's own. `layout.js` and the three halls in `data.js` are copied from the Vyu repo by `node scripts/vyu-snapshot.mjs ../vyu` (run it again after changing Vyu's scoring or those halls). It loads only when opened.
+- **Live telemetry** (`sections/NowPanel.jsx`, under the hero tiles): my latest public GitHub commit, Vyu's visitors over the last 30 days and my latest Letterboxd film, fetched by `api/now.js` and cached at Vercel's edge for 10 minutes. Each channel falls back to a plain link if its source is down. See [Live telemetry](#live-telemetry) for the one setting it needs.
 - Hero tiles: **Now building** progress, **By the numbers** (real figures that count up), and **My local time** (a sun or moon crosses a little sky as the day passes in India, with what I'm probably doing and how far ahead or behind the visitor is; time zone is `profile.timezone`).
 - **Pet the dog** in About (hearts + a pet counter).
 - **Toolkit:** click a skill marked ↗ to see the project that proves it.

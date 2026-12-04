@@ -416,13 +416,13 @@ body {
 /* Live telemetry (sections/NowPanel.jsx): Letterboxd-style gold stars */
 .stars { color: #a86f00; }
 [data-theme="dark"] .stars { color: #ffd166; }
-/* Vyu demo seat labels in night mode */
-[data-theme="dark"] .dark-good { color: #8ce99a; border-color: #8ce99a; }
-[data-theme="dark"] .dark-ok { color: #ffc078; border-color: #ffc078; }
+/* Recruiter mode: the green SHIPPED / open-to-work chips, lighter in night mode */
+[data-theme="dark"] .r-shipped { color: #8ce99a; border-color: rgb(140 233 154 / 0.5); }
 
 /* Recruiter mode prints as a one-page résumé */
 @media print {
   header.sticky, .starfield, .lamp, nav { display: none !important; }
   html, body { background: #fff !important; color: #000; }
   .recruiter .card { box-shadow: none; border-color: #ccc; break-inside: avoid; }
+  html:has(.recruiter) { font-size: 12px; } /* rem-based sizes shrink so the page fits on one sheet */
 }

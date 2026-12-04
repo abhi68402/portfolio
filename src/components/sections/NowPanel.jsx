@@ -34,9 +34,9 @@ export default function NowPanel() {
           </p>
         </header>
         <div className="grid divide-y divide-dashed divide-line-strong md:grid-cols-3 md:divide-x md:divide-y-0">
-          <Film film={data?.film} loading={state === "loading"} />
           <Commit commit={data?.commit} loading={state === "loading"} />
           <Vyu vyu={data?.vyu} loading={state === "loading"} />
+          <Film film={data?.film} loading={state === "loading"} />
         </div>
       </section>
     </div>
@@ -63,7 +63,7 @@ function Skeleton() {
 
 function Film({ film, loading }) {
   return (
-    <Channel ch="CH-1" label="Last film logged">
+    <Channel ch="CH-3" label="Last film logged">
       {loading ? <Skeleton /> : film ? (
         <a href={film.url} target="_blank" rel="noreferrer" className="group flex min-w-0 gap-3">
           {film.poster && (
@@ -90,7 +90,7 @@ function Film({ film, loading }) {
 
 function Commit({ commit, loading }) {
   return (
-    <Channel ch="CH-2" label="Last commit pushed">
+    <Channel ch="CH-1" label="Last commit pushed">
       {loading ? <Skeleton /> : commit ? (
         <a href={commit.url} target="_blank" rel="noreferrer" className="group block min-w-0">
           <span className="block truncate font-mono text-sm font-semibold group-hover:text-blue">
@@ -108,7 +108,7 @@ function Commit({ commit, loading }) {
 
 function Vyu({ vyu, loading }) {
   return (
-    <Channel ch="CH-3" label="Vyu traffic">
+    <Channel ch="CH-2" label="Vyu traffic">
       {loading ? <Skeleton /> : vyu ? (
         <a href={VYU.demo} target="_blank" rel="noreferrer" className="group block">
           <span className="block font-serif text-3xl font-semibold leading-none tabular text-blue">{vyu.visitors.toLocaleString("en-IN")}</span>
