@@ -32,6 +32,19 @@ npm run preview
 
 ---
 
+## Discoverability (generated at build time)
+
+`scripts/seo-plugin.mjs` reads `src/data/content.js` during `npm run build` and writes:
+
+- **Structured data** (JSON-LD: Person, ProfilePage, WebSite, one entry per project) and a plain-text `<noscript>` copy of the page, so search engines and link crawlers see real content.
+- **One page per project** at `/projects/<id>` with its own title, description and link-preview image (`public/og/<id>.jpg`, drawn by `scripts/og-projects.mjs`). Opening one jumps straight to that project's report; the report's "Share this project" button copies the link.
+- **`/sitemap.xml`** (home plus every project, with today's date) and **`/llms.txt`**, a short summary for AI assistants.
+- **`/card.txt`**, the business card that `curl -sL abhinavdev.site` prints. `vercel.json` sends requests from curl, Wget, HTTPie and xh to it.
+
+Edit `content.js` and all of these update on the next deploy. After changing a project's title or cover, run `npm run images` to redraw its preview image.
+
+---
+
 ## 2. Edit your content (no React knowledge needed)
 
 Almost everything lives in **`src/data/content.js`**.
@@ -57,7 +70,7 @@ Almost everything lives in **`src/data/content.js`**.
 - **Contact form:** sends through `/api/contact` (see [Contact form](#contact-form) below). The fallback is FormSubmit; to use Formspree instead, make a free form at [formspree.io](https://formspree.io), copy the ID (the part after `/f/`), and paste it into `profile.formspreeId`.
 - **Photos:** originals live in `assets-src/photos/` (`hero`, `fun`). Replace one with the same name, then run `npm run images` to rebuild the compressed versions and the link-preview image.
 - **Project photos:** these appear in the About section's project photo pile. All six (`vyu`, `sigrun`, `clearsight`, `ecobin`, `nasa-rul`, `hyd-days`) are illustrated covers drawn in `scripts/project-covers.mjs` (tagged "Illustration"). The real screenshots/photos live in `assets-src/projects/real/`; to use one (or your own image) instead of a cover, save it as `assets-src/projects/<project id>.png`, then run `npm run images`. Each project's `photo` field in `content.js` names the output (`proj-<id>`).
-- **Your URL:** the site lives at `https://www.abhinavdev.site/` (Vercel; `abhinavdev.site` redirects to `www`). To change domains, replace the URL in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
+- **Your URL:** the site lives at `https://www.abhinavdev.site/` (Vercel; `abhinavdev.site` redirects to `www`). To change domains, replace the URL in `index.html`, `public/robots.txt` and `SITE` in `scripts/seo-plugin.mjs`.
 
 ---
 

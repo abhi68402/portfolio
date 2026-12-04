@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { projects, projectFilters } from "../../data/content";
 import useDeck from "../../hooks/useDeck";
@@ -13,6 +13,28 @@ export default function Projects() {
   const [filter, setFilter] = useState("all");
   const [open, setOpen] = useState(null);
   const close = useCallback(() => setOpen(null), []);
+
+  // Every project has its own address, /projects/<id>, with its own link preview
+  // (built by scripts/seo-plugin.mjs). Arriving there opens that project's report.
+  const linked = useRef(false);
+  useEffect(() => {
+    const id = location.pathname.match(/^\/projects\/([\w-]+)\/?$/)?.[1];
+    const p = projects.find((x) => x.id === id);
+    if (!p) return;
+    linked.current = true;
+    document.getElementById("projects")?.scrollIntoView({ block: "start" });
+    setOpen(p);
+  }, []);
+  // Keep the address bar in step with the open report, so it can be copied and shared.
+  useEffect(() => {
+    if (open) {
+      linked.current = true;
+      history.replaceState(null, "", `/projects/${open.id}`);
+    } else if (linked.current) {
+      linked.current = false;
+      history.replaceState(null, "", "/#projects");
+    }
+  }, [open]);
 
   // Featured first, keep the order from content.js otherwise.
   const ordered = useMemo(() => [...projects].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0)), []);

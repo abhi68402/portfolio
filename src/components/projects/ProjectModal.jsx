@@ -2,6 +2,26 @@ import Modal, { CloseButton } from "../ui/Modal";
 import Badge from "../ui/Badge";
 import StatusChip from "./StatusChip";
 import { IconLink } from "./ProjectCard";
+import { profile } from "../../data/content";
+
+const toast = (icon, text) => window.dispatchEvent(new CustomEvent("toast", { detail: { icon, text } }));
+
+// Shares this project's own page (/projects/<id>), which has its own link preview.
+// Phones get the native share sheet; everyone else gets the link copied.
+async function share(p) {
+  const url = `${location.origin}/projects/${p.id}`;
+  const data = { title: `${p.title} · ${profile.name}`, text: p.subtitle, url };
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share(data); } catch { /* closed the sheet */ }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    toast("📎", "Link copied. It previews this project wherever you paste it.");
+  } catch {
+    window.prompt("Copy this link:", url);
+  }
+}
 
 // The full write-up for one project, opened by "Read more".
 export default function ProjectModal({ project: p, onClose }) {
@@ -46,6 +66,13 @@ export default function ProjectModal({ project: p, onClose }) {
         <div className="mt-7 flex flex-wrap gap-2">
           {p.github && <IconLink href={p.github} label={`${p.title} source code on GitHub`}>View source on GitHub</IconLink>}
           {p.demo && <IconLink href={p.demo} label={`${p.title} live demo`} accent>Open live demo ↗</IconLink>}
+          <button
+            type="button"
+            onClick={() => share(p)}
+            className="inline-flex items-center gap-1.5 rounded-lg border-2 border-dashed border-line-strong px-2.5 py-1 text-xs font-semibold text-muted transition hover:border-blue hover:text-blue"
+          >
+            <span aria-hidden="true">🔗</span> Share this project
+          </button>
         </div>
       </div>
     </Modal>

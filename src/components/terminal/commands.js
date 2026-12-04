@@ -78,6 +78,14 @@ export const commands = {
   },
   "rm": { hidden: true, run: () => ["rm: nope. This portfolio is load-bearing."] },
   hello: { hidden: true, run: () => ["General Kenobi!"] },
+  curl: {
+    hidden: true,
+    run: () => [
+      { text: "This one works for real, from your own terminal:", tone: "accent" },
+      "  $ curl -sL abhinavdev.site",
+      { text: "It prints my business card. No browser needed.", tone: "muted" },
+    ],
+  },
 };
 
 function visible() {
