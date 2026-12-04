@@ -121,11 +121,13 @@ export const projectFilters = [
 ];
 
 // status: "LIVE" | "SHIPPED" | "R&D"   ·   featured: shown larger at the top
+// `result` is the one-line outcome shown in recruiter mode (the single-screen résumé view)
 // `photo` is the image name in public/photos (built by `npm run images`). All six are illustrated
 // covers; to use a real screenshot instead, see scripts/optimize-images.mjs.
 export const projects = [
   {
     id: "vyu",
+    result: "50 theatres and 26,556 seats in 3D; about 2,700 visitors in its first 9 days", // one line for recruiter mode
     photo: "proj-vyu",
     note: "live! go try it →", // handwritten margin note on the card
     title: "Vyu",
@@ -148,6 +150,7 @@ export const projects = [
   },
   {
     id: "sigrun",
+    result: "Kernel written from scratch in C; boots on QEMU through OpenSBI", // one line for recruiter mode
     photo: "proj-sigrun",
     note: "wrote an OS from scratch!", // handwritten margin note on the card
     title: "Sigrun",
@@ -169,6 +172,7 @@ export const projects = [
   },
   {
     id: "nasa-rul",
+    result: "BiLSTM predicts remaining engine life with an MAE of 9.77 cycles", // one line for recruiter mode
     photo: "proj-nasa-rul",
     note: "predicts engine failures", // handwritten margin note on the card
     title: "Jet Engine RUL Prediction",
@@ -190,6 +194,7 @@ export const projects = [
   },
   {
     id: "hyd-days",
+    result: "~51 × 46 km of real OpenStreetMap Hyderabad, 38 hand-drawn landmarks", // one line for recruiter mode
     photo: "proj-hyd-days",
     note: "real OpenStreetMap data", // handwritten margin note on the card
     title: "8bitHyd",
@@ -210,6 +215,7 @@ export const projects = [
   },
   {
     id: "clearsight",
+    result: "Led a team of 3: 1080p at 30–60 FPS, model 95% smaller (38 MB to 1.8 MB)", // one line for recruiter mode
     photo: "proj-clearsight",
     note: "led the team ★", // handwritten margin note on the card
     title: "Project ClearSight",
@@ -230,6 +236,7 @@ export const projects = [
   },
   {
     id: "ecobin",
+    result: "ESP32 sensors stream bin fill levels to a live campus map", // one line for recruiter mode
     photo: "proj-ecobin",
     note: "real sensors, real campus", // handwritten margin note on the card
     title: "EcoBin Smart Dustbins",
@@ -290,7 +297,8 @@ export const sections = [
   { id: "about", code: "02", label: "About", codename: "Crew profile" },
   { id: "skills", code: "03", label: "Skills", codename: "Toolkit" },
   { id: "projects", code: "04", label: "Projects", codename: "Missions flown" },
-  { id: "experience", code: "05", label: "Experience", codename: "Flight record" },
-  { id: "certifications", code: "06", label: "Certs", codename: "Badges" },
-  { id: "contact", code: "07", label: "Contact", codename: "Radio" },
+  { id: "log", code: "05", label: "Log", codename: "Mission log" },
+  { id: "experience", code: "06", label: "Experience", codename: "Flight record" },
+  { id: "certifications", code: "07", label: "Certs", codename: "Badges" },
+  { id: "contact", code: "08", label: "Contact", codename: "Radio" },
 ];

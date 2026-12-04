@@ -3,7 +3,7 @@ import useDeck from "../../hooks/useDeck";
 import SectionFrame from "../layout/SectionFrame";
 import DeckNav from "../ui/DeckNav";
 
-// LOG ENTRY 06 · Badges. Each certification is a round mission patch.
+// LOG ENTRY 07 · Badges. Each certification is a round mission patch.
 // Hidden automatically if the list in content.js is empty.
 export default function Certifications() {
   const { cur, goTo, deckProps } = useDeck();

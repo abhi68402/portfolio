@@ -4,7 +4,7 @@ import { profile } from "../../data/content";
 import SectionFrame from "../layout/SectionFrame";
 import MarginNote from "../notebook/MarginNote";
 
-// LOG ENTRY 07 · Radio. Direct links on the left (fastest for recruiters),
+// LOG ENTRY 08 · Radio. Direct links on the left (fastest for recruiters),
 // a message form on the right. Sending folds the note into a paper plane.
 // The form sends straight from the page (no email app): first through our own
 // Vercel function /api/contact (Resend, see README "Contact form"), and if that

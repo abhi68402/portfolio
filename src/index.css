@@ -419,3 +419,10 @@ body {
 /* Vyu demo seat labels in night mode */
 [data-theme="dark"] .dark-good { color: #8ce99a; border-color: #8ce99a; }
 [data-theme="dark"] .dark-ok { color: #ffc078; border-color: #ffc078; }
+
+/* Recruiter mode prints as a one-page résumé */
+@media print {
+  header.sticky, .starfield, .lamp, nav { display: none !important; }
+  html, body { background: #fff !important; color: #000; }
+  .recruiter .card { box-shadow: none; border-color: #ccc; break-inside: avoid; }
+}

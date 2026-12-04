@@ -60,7 +60,9 @@ export async function commit() {
   const h = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...auth };
   const r = await get(`https://api.github.com/users/${GITHUB_USER}/events/public?per_page=50`, h);
   if (!r.ok) throw new Error(`github ${r.status}`);
-  const push = (await r.json()).find((e) => e.type === "PushEvent");
+  const pushes = (await r.json()).filter((e) => e.type === "PushEvent");
+  // skip the profile README repo (abhi68402/abhi68402) when there's real project work to show
+  const push = pushes.find((e) => e.repo.name.toLowerCase() !== `${GITHUB_USER}/${GITHUB_USER}`.toLowerCase()) || pushes[0];
   if (!push) return null;
   const repo = push.repo.name;
   const sha = push.payload?.head;

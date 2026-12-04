@@ -8,7 +8,7 @@ import { useTheme } from "../../hooks/useTheme";
 const ids = sections.map((s) => s.id);
 
 // Sticky top bar. Highlights the section you're reading; collapses into a menu on phones.
-export default function Navbar() {
+export default function Navbar({ onAsk, recruiter = false, onRecruiter }) {
   const active = useActiveSection(ids);
   const [open, setOpen] = useState(false);
   const { theme, toggle } = useTheme();
@@ -32,10 +32,10 @@ export default function Navbar() {
             HA
             <span className="pulse-dot absolute -right-1 -top-1 h-2 w-2 rounded-full bg-red" />
           </span>
-          <span className="hidden whitespace-nowrap font-serif text-lg font-semibold tracking-tight sm:inline">{profile.name}</span>
+          <span className={`hidden whitespace-nowrap font-serif text-lg font-semibold tracking-tight sm:inline ${recruiter ? "" : "lg:hidden xl:inline"}`}>{profile.name}</span>
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className={`hidden items-center gap-1 ${recruiter ? "" : "lg:flex"}`}>
           {sections.slice(1).map((s) => {
             const isActive = active === s.id;
             return (
@@ -58,6 +58,24 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            onClick={() => onRecruiter(!recruiter)}
+            aria-pressed={recruiter}
+            title={recruiter ? "Back to the full notebook" : "Recruiter mode: the whole site on one screen"}
+            className={`flex h-9 items-center gap-1.5 rounded-lg border-2 px-2.5 text-xs font-semibold transition ${recruiter ? "border-ink bg-hl text-ink" : "border-line-strong text-muted hover:border-ink hover:text-ink"}`}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" /></svg>
+            <span className="whitespace-nowrap max-[400px]:sr-only">Recruiter<span className="max-sm:hidden lg:max-xl:hidden"> mode</span></span>
+          </button>
+          <button
+            type="button"
+            onClick={onAsk}
+            title="Ask my portfolio a question"
+            className="flex h-9 items-center gap-1.5 rounded-lg border-2 border-line-strong px-2.5 font-mono text-xs font-semibold text-muted transition hover:border-ink hover:text-ink"
+          >
+            <span aria-hidden="true" className="text-accent">&gt;_</span> Ask
+          </button>
+          <button
+            type="button"
             onClick={toggle}
             aria-label={theme === "dark" ? "Switch to day mode" : "Switch to night sky mode"}
             title={theme === "dark" ? "Day mode" : "Night sky mode"}
@@ -65,7 +83,7 @@ export default function Navbar() {
           >
             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
           </button>
-          <button
+          {!recruiter && <button
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
@@ -74,7 +92,7 @@ export default function Navbar() {
             className="grid h-9 w-9 place-items-center rounded-lg border-2 border-line-strong text-muted lg:hidden"
           >
             <span aria-hidden="true" className="font-mono text-sm">{open ? "✕" : "≡"}</span>
-          </button>
+          </button>}
         </div>
       </nav>
       {/* reading progress along the bottom edge of the bar */}
@@ -82,7 +100,7 @@ export default function Navbar() {
         <m.div className="h-full origin-left bg-blue" style={{ scaleX: progress }} />
       </div>
 
-      {open && (
+      {open && !recruiter && (
         <ul id="mobile-menu" className="border-t border-line bg-bg px-4 py-2 lg:hidden">
           {sections.map((s) => (
             <li key={s.id}>

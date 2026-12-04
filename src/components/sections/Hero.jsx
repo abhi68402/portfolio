@@ -38,6 +38,12 @@ export default function Hero() {
               Say hi
             </Button>
           </div>
+          <p className="mt-4 text-sm text-muted">
+            In a hurry?{" "}
+            <button type="button" onClick={() => window.dispatchEvent(new Event("recruiter-mode"))} className="squiggle font-medium text-blue">
+              Recruiter mode: everything on one screen →
+            </button>
+          </p>
         </div>
 
         <Polaroid />

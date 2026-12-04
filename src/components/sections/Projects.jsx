@@ -11,7 +11,7 @@ import ProjectModal from "../projects/ProjectModal";
 // The Vyu demo pulls in three.js, so it loads only when someone opens it.
 const VyuDemo = lazy(() => import("../vyu/VyuDemo"));
 
-// MOD 04 · Mission Log. Featured projects first, filterable by category.
+// LOG ENTRY 04 · Missions flown. Featured projects first, filterable by category.
 export default function Projects() {
   const [filter, setFilter] = useState("all");
   const [open, setOpen] = useState(null);
@@ -30,6 +30,17 @@ export default function Projects() {
     linked.current = true;
     document.getElementById("projects")?.scrollIntoView({ block: "start" });
     setOpen(p);
+  }, []);
+  // Other sections (the mission log, the terminal) can ask for a report by id.
+  useEffect(() => {
+    const onOpen = (e) => {
+      const p = projects.find((x) => x.id === e.detail);
+      if (!p) return;
+      document.getElementById("projects")?.scrollIntoView({ block: "start" });
+      setOpen(p);
+    };
+    window.addEventListener("open-project", onOpen);
+    return () => window.removeEventListener("open-project", onOpen);
   }, []);
   // Keep the address bar in step with the open report, so it can be copied and shared.
   useEffect(() => {
