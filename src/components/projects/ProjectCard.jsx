@@ -5,7 +5,7 @@ import StatusChip from "./StatusChip";
 
 // One project as an index card pinned in the notebook: problem → solution,
 // the tech used, links, a red-pen margin note, and "Read more" for details.
-const ProjectCard = forwardRef(function ProjectCard({ project: p, index, onOpen, onDemo }, ref) {
+const ProjectCard = forwardRef(function ProjectCard({ project: p, index, onOpen }, ref) {
   // Mobile deck only: cards show a short teaser; this opens the rest in place.
   const [more, setMore] = useState(false);
   const moreId = useId();
@@ -59,15 +59,6 @@ const ProjectCard = forwardRef(function ProjectCard({ project: p, index, onOpen,
         </button>
       )}
 
-      {onDemo && (
-        <button
-          type="button"
-          onClick={onDemo}
-          className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border-2 border-dashed border-blue bg-blue/5 px-3 py-2 text-sm font-semibold text-blue transition hover:bg-blue/10"
-        >
-          <span aria-hidden="true">▶</span> Try it here: sit in a seat in 3D
-        </button>
-      )}
 
       <div className="mt-auto flex flex-wrap items-center gap-2 pt-3 md:pt-5">
         <button type="button" onClick={() => onOpen(p)} aria-label={`Read more about ${p.title}`} className="squiggle mr-auto font-medium text-blue">

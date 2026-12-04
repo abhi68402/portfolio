@@ -30,7 +30,7 @@ export const posts = [
       ] },
       { h: "What the numbers showed" },
       { p: "At Prasads PCX, 347 of the 629 seats get the NECK STRAIN label: from the front rows you look up as much as 60° to see the top of a screen that big. The front-row centre seat scores 33. None of that is visible on a booking-site grid, which is exactly why I built Vyu." },
-      { p: "You can try this page's version (three real halls, Vyu's own scoring code) from the Vyu card, or the full app with 50 Hyderabad theatres at cinevyu.site." },
+      { p: "You can try it in the full app, with 50 Hyderabad theatres, at cinevyu.site." },
     ],
   },
   {
