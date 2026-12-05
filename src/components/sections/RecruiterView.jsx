@@ -168,7 +168,7 @@ export default function RecruiterView({ onExit }) {
       </Section>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <button type="button" onClick={onExit} className="squiggle font-medium text-blue">← Back to the full notebook (mission log, terminal, more)</button>
+        <button type="button" onClick={onExit} className="squiggle font-medium text-blue">← Back to the full notebook (terminal and more)</button>
         <button type="button" onClick={() => window.print()} className="hud-label rounded border border-line-strong px-2 py-1 hover:border-ink hover:text-ink">Print / save as PDF</button>
       </div>
     </main>
