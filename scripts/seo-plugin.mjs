@@ -74,14 +74,17 @@ function projectLd(p, personId) {
   };
 }
 
+// Links that leave the page (other sites, the résumé PDF) open in a new tab.
+const NEW_TAB = ' target="_blank" rel="noopener noreferrer"';
+
 // The whole page as plain HTML, for crawlers and readers without JavaScript.
 function noscriptHtml(c, { project, post } = {}) {
   const { profile, about, projects, experience, skillGroups, certifications, transmissions = [], posts = [] } = c;
-  const proj = (p) => `<article><h3><a href="/projects/${p.id}">${esc(p.title)}</a>: ${esc(p.subtitle)}</h3><p>${esc(p.problem)} ${esc(p.solution)}</p><ul>${p.details.map((d) => `<li>${esc(d)}</li>`).join("")}</ul><p>Stack: ${esc(p.tech.join(", "))}${p.github ? ` · <a href="${esc(p.github)}">source</a>` : ""}${p.demo ? ` · <a href="${esc(p.demo)}">live demo</a>` : ""}</p></article>`;
+  const proj = (p) => `<article><h3><a href="/projects/${p.id}">${esc(p.title)}</a>: ${esc(p.subtitle)}</h3><p>${esc(p.problem)} ${esc(p.solution)}</p><ul>${p.details.map((d) => `<li>${esc(d)}</li>`).join("")}</ul><p>Stack: ${esc(p.tech.join(", "))}${p.github ? ` · <a href="${esc(p.github)}"${NEW_TAB}>source</a>` : ""}${p.demo ? ` · <a href="${esc(p.demo)}"${NEW_TAB}>live demo</a>` : ""}</p></article>`;
   return `<noscript><div style="max-width:42rem;margin:2rem auto;padding:0 1rem;font-family:system-ui,sans-serif;line-height:1.55">
 <h1>${esc(profile.name)} · ${esc(profile.roles[0])}</h1>
 <p>${esc(profile.tagline)}</p>
-<p>${esc(profile.location)} · ${esc(profile.status)} · <a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a> · <a href="${esc(profile.links.github)}">GitHub</a> · <a href="${esc(profile.links.linkedin)}">LinkedIn</a> · <a href="${esc(profile.resume)}">Resume (PDF)</a></p>
+<p>${esc(profile.location)} · ${esc(profile.status)} · <a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a> · <a href="${esc(profile.links.github)}"${NEW_TAB}>GitHub</a> · <a href="${esc(profile.links.linkedin)}"${NEW_TAB}>LinkedIn</a> · <a href="${esc(profile.resume)}"${NEW_TAB}>Resume (PDF)</a></p>
 ${project ? `<h2>Project</h2>${proj(project)}<p><a href="/">See the full portfolio</a></p>` : ""}
 ${post ? `<article><h2>${esc(post.title)}</h2><p><time datetime="${esc(post.date)}">${esc(post.date)}</time> · ${esc(post.summary)}</p>${postBody(post)}</article><p><a href="/">See the full portfolio</a></p>` : ""}
 <h2>About</h2>${about.lines.map((l) => `<p>${esc(l)}</p>`).join("")}
@@ -89,7 +92,7 @@ ${post ? `<article><h2>${esc(post.title)}</h2><p><time datetime="${esc(post.date
 <h2>Skills</h2><ul>${skillGroups.map((g) => `<li>${esc(g.name)}: ${esc(g.skills.map((s) => s.name).join(", "))}</li>`).join("")}</ul>
 <h2>Projects</h2>${projects.filter((p) => p !== project).map(proj).join("")}
 <h2>Experience</h2>${experience.map((e) => `<article><h3>${esc(e.role)}, ${esc(e.org)}</h3><p>${esc(e.period)}</p><ul>${e.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></article>`).join("")}
-${transmissions.length ? `<h2>What people said</h2>${transmissions.map((t) => `<blockquote cite="${esc(t.url)}"><p>${esc(t.quote)}</p><footer><a href="${esc(t.url)}">u/${esc(t.author)} on r/${esc(t.subreddit)}</a></footer></blockquote>`).join("")}` : ""}
+${transmissions.length ? `<h2>What people said</h2>${transmissions.map((t) => `<blockquote cite="${esc(t.url)}"><p>${esc(t.quote)}</p><footer><a href="${esc(t.url)}"${NEW_TAB}>u/${esc(t.author)} on r/${esc(t.subreddit)}</a></footer></blockquote>`).join("")}` : ""}
 ${posts.length ? `<h2>Mission log</h2><ul>${posts.filter((p) => p !== post).map((p) => `<li><a href="/log/${p.slug}">${esc(p.title)}</a>: ${esc(p.summary)}</li>`).join("")}</ul>` : ""}
 ${certifications.length ? `<h2>Certifications</h2><ul>${certifications.map((x) => `<li>${esc(x.name)} (${esc(x.issuer)})</li>`).join("")}</ul>` : ""}
 </div></noscript>`;

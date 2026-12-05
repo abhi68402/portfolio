@@ -29,7 +29,7 @@ export default function Footer({ onTerminal }) {
             <a
               href={`${profile.links.github}/portfolio/commits/main`}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               title="See how this site changed over time"
               className="rounded border border-line-strong px-1.5 py-0.5 transition hover:border-blue hover:text-blue"
             >
@@ -37,7 +37,7 @@ export default function Footer({ onTerminal }) {
             </a>
             <span className="bg-credit">
               Background:{" "}
-              <a href="https://x.com/alimdesigner_" target="_blank" rel="noreferrer" className="underline decoration-dotted underline-offset-2 hover:text-blue">
+              <a href="https://x.com/alimdesigner_" target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2 hover:text-blue">
                 @alimdesigner_
               </a>
             </span>

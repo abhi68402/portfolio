@@ -48,7 +48,7 @@ function ChannelLink({ label, value, href, external, download, copy }) {
     <div className="card lift group flex items-center gap-3 lg:flex-1">
       <a
         href={href}
-        {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+        {...(external || download ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         {...(download ? { download: true } : {})}
         className="flex min-w-0 flex-1 items-baseline gap-4 px-4 py-3 sm:py-4"
       >

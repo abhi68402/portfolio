@@ -51,7 +51,7 @@ export default function Terminal({ onClose, onGame, initial = "" }) {
 
     if (res.action === "exit") setTimeout(onClose, 350);
     if (res.action === "game") setTimeout(onGame, 350);
-    if (res.action === "resume") window.open(profile.resume, "_blank", "noopener");
+    if (res.action === "resume") window.open(profile.resume, "_blank", "noopener,noreferrer");
     if (res.action === "theme") setGlobalTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
     if (res.action === "launch") setTimeout(() => { onClose(); setTimeout(() => window.dispatchEvent(new Event("launch-rocket")), 250); }, 500);
     if (res.action === "goto") setTimeout(() => { onClose(); setTimeout(() => scrollToSection(res.target), 200); }, 300);
@@ -140,7 +140,7 @@ function Line({ line }) {
   if (line.link)
     return (
       <pre className="whitespace-pre-wrap">
-        <a href={line.link} target={line.link.startsWith("mailto") ? undefined : "_blank"} rel="noreferrer" className="underline decoration-[#ffd166]/50 underline-offset-2 hover:text-white">{line.text}</a>
+        <a href={line.link} target={line.link.startsWith("mailto") ? undefined : "_blank"} rel="noopener noreferrer" className="underline decoration-[#ffd166]/50 underline-offset-2 hover:text-white">{line.text}</a>
       </pre>
     );
   const tone = line.tone === "accent" ? "text-[#ffd166]" : line.tone === "muted" ? "text-[#dfe7ff]/60" : "";

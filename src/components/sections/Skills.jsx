@@ -159,7 +159,7 @@ export default function Skills() {
             <li key={p.id} className="border-l-2 border-blue pl-3">
               <p className="font-semibold">
                 {p.id === "site" ? (
-                  <a href={p.github} target="_blank" rel="noreferrer" className="squiggle text-ink hover:text-blue">{p.title} ↗</a>
+                  <a href={p.github} target="_blank" rel="noopener noreferrer" className="squiggle text-ink hover:text-blue">{p.title} ↗</a>
                 ) : (
                   <a href="#projects" onClick={(e) => { e.preventDefault(); scrollToSection("projects"); }} className="squiggle text-ink hover:text-blue">{p.title} →</a>
                 )}
