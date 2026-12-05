@@ -25,17 +25,6 @@ export default function Projects() {
     document.getElementById("projects")?.scrollIntoView({ block: "start" });
     setOpen(p);
   }, []);
-  // Other sections (the mission log, the terminal) can ask for a report by id.
-  useEffect(() => {
-    const onOpen = (e) => {
-      const p = projects.find((x) => x.id === e.detail);
-      if (!p) return;
-      document.getElementById("projects")?.scrollIntoView({ block: "start" });
-      setOpen(p);
-    };
-    window.addEventListener("open-project", onOpen);
-    return () => window.removeEventListener("open-project", onOpen);
-  }, []);
   // Keep the address bar in step with the open report, so it can be copied and shared.
   useEffect(() => {
     if (open) {

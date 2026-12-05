@@ -317,7 +317,6 @@ export const sections = [
   { id: "skills", label: "Skills", codename: "Toolkit" },
   { id: "projects", label: "Projects", codename: "Missions flown" },
   { id: "transmissions", label: "Signals", codename: "Incoming transmissions", show: transmissions.length > 0 },
-  { id: "log", label: "Log", codename: "Mission log" },
   { id: "experience", label: "Experience", codename: "Flight record" },
   { id: "certifications", label: "Certs", codename: "Badges", show: certifications.length > 0 },
   { id: "contact", label: "Contact", codename: "Radio" },

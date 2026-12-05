@@ -9,8 +9,8 @@ const KEY = "recruiter";
 function initial() {
   const q = new URLSearchParams(location.search);
   if (q.has("recruiter")) return q.get("recruiter") !== "0";
-  // a link to a project or post means "show me that", so start on the full site
-  if (/^\/(projects|log)\//.test(location.pathname)) return false;
+  // a link to a project means "show me that", so start on the full site
+  if (/^\/projects\//.test(location.pathname)) return false;
   return safeGet(KEY) === "1";
 }
 

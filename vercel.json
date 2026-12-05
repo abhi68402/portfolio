@@ -7,6 +7,10 @@
       "destination": "/card.txt"
     }
   ],
+  "redirects": [
+    { "source": "/log/:path*", "destination": "/", "permanent": true },
+    { "source": "/log", "destination": "/", "permanent": true }
+  ],
   "headers": [
     { "source": "/card.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] },
     { "source": "/llms.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] }

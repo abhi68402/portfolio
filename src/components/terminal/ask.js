@@ -1,9 +1,7 @@
 // "Ask my portfolio": answers questions in the terminal using only what this site says.
-// Everything it can say is built from content.js (and the mission log), split into small
-// facts, and matched with a BM25 keyword search plus a few synonyms. No AI service and
-// no network: if the answer isn't on the site, it says so instead of guessing.
+// Everything it can say is built from content.js, split into small facts, and matched
+// with a BM25 keyword search plus a few synonyms. No AI service and no network: if the answer isn't on the site, it says so instead of guessing.
 import { about, certifications, experience, learning, profile, projects, rightNow, skillGroups, strengths, transmissions } from "../../data/content";
-import { posts } from "../../data/log";
 
 const STOP = new Set("a an and are as at be been by can could did do does for from had has have he her his how i if in into is it its me my of on or our she so that the their them then there these they this to was we were what when where which who whom whose why will with would you your yours about any anything tell show give list use used using".split(" "));
 
@@ -88,16 +86,6 @@ function buildFacts() {
   about.hobbies.forEach((h) => f.push({ kind: "about", title: h.label, text: `hobby ${h.label} ${h.note}`, say: [`${h.icon} ${h.label} (${h.note}).`] }));
   f.push({ kind: "about", title: "Films", text: `film movie favourite comedy letterboxd ${about.lines[3]}`, say: [about.lines[3]], link: about.links?.Letterboxd, linkText: "→ letterboxd.com/abhinav47" });
   certifications.forEach((c) => f.push({ kind: "cert", title: c.name, text: `cert ${c.name} ${c.issuer} ${c.focus}`, say: [`${c.name} (${c.issuer}): ${c.focus}.`] }));
-  posts.forEach((p) => {
-    const link = `/log/${p.slug}`;
-    f.push({ kind: "log", title: p.title, text: `${p.title} ${p.summary} ${p.tags.join(" ")} write-up blog post log`, say: [`Mission log: "${p.title}". ${p.summary}`], link, linkText: `→ read it: ${link}`, weight: 1.05 });
-    p.body.forEach((b, i) => {
-      if (!b.p) return;
-      // a paragraph that introduces a list ("…the foundations every kernel needs:") carries the list with it
-      const next = b.p.trim().endsWith(":") ? p.body[i + 1]?.list || [] : [];
-      f.push({ kind: "log", title: p.title, text: `${p.title} ${p.tags.join(" ")} ${b.p} ${next.join(" ")}`, say: [b.p, ...next.map((li) => `  · ${li}`)], link, linkText: `→ from "${p.title}": ${link}` });
-    });
-  });
   return f.map((x) => ({ ...x, toks: tokens(x.text) }));
 }
 
