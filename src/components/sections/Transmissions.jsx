@@ -49,6 +49,24 @@ function useDecode(text) {
   return [ref, shown];
 }
 
+// Marks `phrase` inside the decoded quote with the site's highlighter swipe, once.
+function Marked({ text, phrase }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => { const id = setTimeout(() => setOn(true), 120); return () => clearTimeout(id); }, []);
+  const at = phrase ? text.indexOf(phrase) : -1;
+  if (at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className={`hl ${on ? "on" : ""}`}>{phrase}</span>
+      {text.slice(at + phrase.length)}
+    </>
+  );
+}
+
+// Signal strength follows the comment's upvotes: 2 bars by default, 3 from 2 upvotes, 4 from 5.
+const strength = (u = 0) => (u >= 5 ? 4 : u >= 2 ? 3 : 2);
+
 function Bars({ n = 4 }) {
   return (
     <span aria-hidden="true" className="inline-flex items-end gap-[2px]">
@@ -70,12 +88,15 @@ function Transmission({ t, i }) {
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-red" />
             RX {String(i + 1).padStart(2, "0")} <span className="text-line-strong">/</span> r/{t.subreddit}
           </span>
-          <Bars />
+          <span className="flex items-center gap-2">
+            {t.upvotes >= 2 && <span className="rounded-full border border-blue/30 bg-blue/10 px-1.5 py-px text-[0.65rem] font-semibold tracking-normal text-blue" title={`${t.upvotes} upvotes on Reddit`}>▲ {t.upvotes}</span>}
+            <Bars n={strength(t.upvotes)} />
+          </span>
         </figcaption>
         <blockquote ref={ref} cite={t.url} className="relative flex-1 px-5 pb-4 pt-6">
           <span aria-hidden="true" className="absolute left-3 top-0 font-serif text-5xl leading-none text-hl">“</span>
           <p className="sr-only">{t.quote}</p>
-          <p aria-hidden="true" className={`relative whitespace-pre-line font-serif leading-snug text-ink ${t.quote.length < 45 ? "text-2xl" : "text-xl"}`}>{shown}</p>
+          <p aria-hidden="true" className={`relative whitespace-pre-line font-serif leading-snug text-ink ${t.quote.length < 45 ? "text-2xl" : "text-xl"}`}>{shown === t.quote ? <Marked text={t.quote} phrase={t.highlight} /> : shown}</p>
         </blockquote>
         <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 px-5 pb-4 text-sm">
           <a href={t.url} target="_blank" rel="noopener noreferrer" className="squiggle font-medium text-blue" aria-label={`u/${t.author} on r/${t.subreddit}: view the comment on Reddit`}>
