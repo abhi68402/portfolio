@@ -25,7 +25,7 @@ export default function Certifications() {
           const cls = "card lift group block h-full p-5 text-center max-md:flex-1";
           return (
             <li key={`${c.name}-${i}`} className="deck-card flex flex-col">
-              {c.url ? <a href={c.url} target="_blank" rel="noreferrer" className={cls}>{body}</a> : <div className={cls}>{body}</div>}
+              {c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer" className={cls}>{body}</a> : <div className={cls}>{body}</div>}
             </li>
           );
         })}

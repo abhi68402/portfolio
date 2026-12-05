@@ -73,10 +73,10 @@ export default function RecruiterView({ onExit }) {
             </p>
           </div>
           <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:flex-nowrap print:hidden">
-            <a href={profile.resume} download className="btn btn-primary justify-center !px-3 !py-2 text-sm"><Icon name="doc" /> Resume PDF</a>
+            <a href={profile.resume} download target="_blank" rel="noopener noreferrer" className="btn btn-primary justify-center !px-3 !py-2 text-sm"><Icon name="doc" /> Resume PDF</a>
             <a href={`mailto:${profile.email}`} className="btn btn-ghost justify-center !px-3 !py-2 text-sm"><Icon name="mail" /> Email</a>
-            <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost justify-center !px-3 !py-2 text-sm"><Icon name="in" /> LinkedIn</a>
-            <a href={profile.links.github} target="_blank" rel="noreferrer" className="btn btn-ghost justify-center !px-3 !py-2 text-sm"><Icon name="gh" /> GitHub</a>
+            <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-ghost justify-center !px-3 !py-2 text-sm"><Icon name="in" /> LinkedIn</a>
+            <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost justify-center !px-3 !py-2 text-sm"><Icon name="gh" /> GitHub</a>
           </div>
           <p className="hidden text-sm print:block">{profile.email} · {host(profile.links.linkedin)} · {host(profile.links.github)}</p>
         </div>
@@ -104,14 +104,14 @@ export default function RecruiterView({ onExit }) {
             {ordered.map((p) => (
               <li key={p.id} className={`flex flex-col rounded-lg border bg-card p-3 ${p.featured ? "border-line-strong" : "border-line"}`}>
                 <div className="flex items-baseline gap-2">
-                  <a href={`/projects/${p.id}`} className="text-[1.02rem] font-semibold leading-tight hover:text-blue">{p.title}</a>
+                  <a href={`/projects/${p.id}`} target="_blank" rel="noopener noreferrer" className="text-[1.02rem] font-semibold leading-tight hover:text-blue">{p.title}</a>
                   <span className={`shrink-0 rounded border px-1.5 py-px font-mono text-[0.62rem] font-semibold tracking-wider ${STATUS[p.status] || STATUS["R&D"]}`}>{p.status}</span>
                   <span className="ml-auto shrink-0 font-mono text-xs text-muted">{p.year}</span>
                 </div>
                 <p className="mt-1 text-[0.9rem] leading-snug text-muted"><Metrics text={p.result || p.subtitle} /></p>
                 <div className="mt-auto flex items-center gap-2 pt-2">
                   <p className="min-w-0 truncate font-mono text-[0.68rem] text-muted">{p.tech.slice(0, 4).join(" · ")}</p>
-                  {p.demo && <a href={p.demo} target="_blank" rel="noreferrer" className="ml-auto shrink-0 text-xs font-semibold text-blue print:hidden">Live ↗</a>}
+                  {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" className="ml-auto shrink-0 text-xs font-semibold text-blue print:hidden">Live ↗</a>}
                 </div>
               </li>
             ))}

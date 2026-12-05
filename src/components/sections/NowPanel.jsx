@@ -65,7 +65,7 @@ function Film({ film, loading }) {
   return (
     <Channel ch="CH-3" label="Last film logged">
       {loading ? <Skeleton /> : film ? (
-        <a href={film.url} target="_blank" rel="noreferrer" className="group flex min-w-0 gap-3">
+        <a href={film.url} target="_blank" rel="noopener noreferrer" className="group flex min-w-0 gap-3">
           {film.poster && (
             <img src={film.poster} alt="" width="46" height="69" loading="lazy" referrerPolicy="no-referrer" className="h-[69px] w-[46px] shrink-0 rounded border border-line object-cover" />
           )}
@@ -92,7 +92,7 @@ function Commit({ commit, loading }) {
   return (
     <Channel ch="CH-1" label="Last commit pushed">
       {loading ? <Skeleton /> : commit ? (
-        <a href={commit.url} target="_blank" rel="noreferrer" className="group block min-w-0">
+        <a href={commit.url} target="_blank" rel="noopener noreferrer" className="group block min-w-0">
           <span className="block truncate font-mono text-sm font-semibold group-hover:text-blue">
             {commit.repo}{commit.sha && <span className="font-normal text-muted"> @ {commit.sha}</span>}
           </span>
@@ -110,13 +110,13 @@ function Vyu({ vyu, loading }) {
   return (
     <Channel ch="CH-2" label="Vyu traffic">
       {loading ? <Skeleton /> : vyu ? (
-        <a href={VYU.demo} target="_blank" rel="noreferrer" className="group block">
+        <a href={VYU.demo} target="_blank" rel="noopener noreferrer" className="group block">
           <span className="block font-serif text-3xl font-semibold leading-none tabular text-blue">{vyu.visitors.toLocaleString("en-IN")}</span>
           <span className="mt-1 block text-sm">visitors in the last {vyu.days} days</span>
           <span className="block font-mono text-xs text-muted">{vyu.pageviews.toLocaleString("en-IN")} page views · Vercel Analytics</span>
         </a>
       ) : (
-        <a href={VYU.demo} target="_blank" rel="noreferrer" className="group block">
+        <a href={VYU.demo} target="_blank" rel="noopener noreferrer" className="group block">
           <span className="block font-serif text-3xl font-semibold leading-none tabular text-blue">~2,700</span>
           <span className="mt-1 block text-sm">visitors in its first 9 days</span>
           <span className="block font-mono text-xs text-muted group-hover:text-blue">cinevyu.site ↗</span>
@@ -127,7 +127,7 @@ function Vyu({ vyu, loading }) {
 }
 
 function Fallback({ href, text }) {
-  return <a href={href} target="_blank" rel="noreferrer" className="squiggle text-sm font-medium text-blue">{text} ↗</a>;
+  return <a href={href} target="_blank" rel="noopener noreferrer" className="squiggle text-sm font-medium text-blue">{text} ↗</a>;
 }
 
 function Stars({ value }) {
