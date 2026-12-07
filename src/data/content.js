@@ -299,14 +299,16 @@ export const certifications = [
 //   url:       the comment's permalink (… > Share > Copy link on the comment)
 //   date:      "YYYY-MM" the comment was posted
 //   about:     which project it's about (matches a project title), optional
+//   highlight: a phrase copied from the quote to mark with the highlighter, optional
+//   upvotes:   the comment's Reddit score; shown when it's 2 or more, optional
 // Leave this array empty ([]) to hide the section and its nav link.
 export const transmissions = [
-  { quote: "Hey...Wow.. That will very very very useful. Thanks", author: "ReallyReallyLuckyGuy", subreddit: "hyderabad", url: "https://www.reddit.com/r/hyderabad/comments/1y1uozt/comment/19syxcaa5jsas/", date: "2026-11", about: "Vyu" },
-  { quote: "This is crazy high effort", author: "Scary_Telephone8337", subreddit: "Visakhapatnam", url: "https://www.reddit.com/r/Visakhapatnam/comments/1xyqyp3/comment/19t0yx49ey7et/", date: "2026-11", about: "Vyu" },
-  { quote: "Good idea. Particularly in movie mad country like ours.", author: "Spare_Connection_918", subreddit: "hyderabad", url: "https://www.reddit.com/r/hyderabad/comments/1xrivl4/comment/19sczld6cj5ph/", date: "2026-11", about: "Vyu" },
-  { quote: "Wish you add more cities", author: "West-Security6691", subreddit: "hyderabad", url: "https://www.reddit.com/r/hyderabad/comments/1y1uozt/comment/19szcshk3eqyq/", date: "2026-11", about: "Vyu" },
-  { quote: "Really good website!", author: "Monitor-Hairy", subreddit: "hyderabad", url: "https://www.reddit.com/r/hyderabad/comments/1y2n1ts/comment/19t4st5q5e5et/", date: "2026-11", about: "Vyu" },
-  { quote: "Dude it's amazing and I really like it", author: "FirmFootball8314", subreddit: "ProgrammingBondha", url: "https://www.reddit.com/r/ProgrammingBondha/comments/1xyg0k7/comment/19ss3i0ma7uwz/", date: "2026-11", about: "Vyu" },
+  { quote: "Hey...Wow.. That will very very very useful. Thanks", author: "ReallyReallyLuckyGuy", subreddit: "hyderabad", url: "https://www.reddit.com/r/hyderabad/comments/1y1uozt/comment/19syxcaa5jsas/", date: "2026-11", about: "Vyu", highlight: "very very very useful", upvotes: 14 },
+  { quote: "This is crazy high effort", author: "Scary_Telephone8337", subreddit: "Visakhapatnam", url: "https://www.reddit.com/r/Visakhapatnam/comments/1xyqyp3/comment/19t0yx49ey7et/", date: "2026-11", about: "Vyu", highlight: "crazy high effort", upvotes: 1 },
+  { quote: "Good idea. Particularly in movie mad country like ours.", author: "Spare_Connection_918", subreddit: "hyderabad", url: "https://www.reddit.com/r/hyderabad/comments/1xrivl4/comment/19sczld6cj5ph/", date: "2026-11", about: "Vyu", highlight: "movie mad country", upvotes: 2 },
+  { quote: "Wish you add more cities", author: "West-Security6691", subreddit: "hyderabad", url: "https://www.reddit.com/r/hyderabad/comments/1y1uozt/comment/19szcshk3eqyq/", date: "2026-11", about: "Vyu", highlight: "add more cities", upvotes: 6 },
+  { quote: "Really good website!", author: "Monitor-Hairy", subreddit: "hyderabad", url: "https://www.reddit.com/r/hyderabad/comments/1y2n1ts/comment/19t4st5q5e5et/", date: "2026-11", about: "Vyu", highlight: "Really good website!", upvotes: 1 },
+  { quote: "Dude it's amazing and I really like it", author: "FirmFootball8314", subreddit: "ProgrammingBondha", url: "https://www.reddit.com/r/ProgrammingBondha/comments/1xyg0k7/comment/19ss3i0ma7uwz/", date: "2026-11", about: "Vyu", highlight: "amazing", upvotes: 1 },
 ];
 
 // Navbar + section order. Each section is a "log entry" in the mission notebook.
