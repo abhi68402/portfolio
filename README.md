@@ -171,10 +171,11 @@ Ideas borrowed from copy-paste UI libraries, redrawn in the notebook's own ink, 
 
 | Effect | Where | Inspired by |
 | --- | --- | --- |
+| Name letters soak up ink on load, then thicken near the cursor | Hero heading | Fancy Components, Variable Font & Cursor |
 | HUD labels decode out of random characters | Every "Log entry" label | Magic UI, Hyper Text |
 | The footer sign-off writes itself in, word by word | Footer | Aceternity / Magic UI text reveal |
 
-With "reduce motion" turned on, all of them stay still and the text shows straight away.
+Cursor effects run only with a mouse or trackpad. With "reduce motion" turned on, all of them stay still and the text shows straight away.
 
 ---
 

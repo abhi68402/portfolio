@@ -422,10 +422,17 @@ body {
    pasted in as-is. Components live in src/components/alive/. Everything here
    stops for prefers-reduced-motion (see the block at the end).             */
 
+/* Hero name: letters soak up ink on load (Fancy Components-style variable
+   font). JS then swells letters near the cursor (ProximityName.jsx). */
+.ink-letter { display: inline-block; transition: font-weight 0.35s cubic-bezier(.2,.8,.2,1); }
+@keyframes ink-in { from { font-weight: 200; translate: 0 0.06em; } to { font-weight: 600; translate: 0 0; } }
+.ink-letter { animation: ink-in 0.9s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 45ms + 120ms); }
+
 /* Handwriting that writes itself in (WriteOn.jsx) */
 .write-word { display: inline-block; clip-path: inset(-20% 100% -30% -4%); }
 .write-on.on .write-word { clip-path: inset(-20% -4% -30% -4%); transition: clip-path var(--d) linear var(--t); }
 
 @media (prefers-reduced-motion: reduce) {
+  .ink-letter { animation: none !important; }
   .write-word { clip-path: none !important; }
 }
