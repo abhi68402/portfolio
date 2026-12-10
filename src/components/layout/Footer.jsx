@@ -1,9 +1,10 @@
 import { profile } from "../../data/content";
+import WriteOn from "../alive/WriteOn";
 
 // Bottom of the notebook: a handwritten sign-off, a version label that links
 // to the site's earlier versions on GitHub, and the tiny
 // ">_" button that is the hidden way into the terminal.
-const VERSION = "v5 · notebook edition";
+const VERSION = "v6 · notebook, now alive";
 
 // `curl -sL abhinavdev.site` prints a business card (vercel.json sends terminals to /card.txt).
 const CURL = "curl -sL abhinavdev.site";
@@ -18,10 +19,11 @@ export default function Footer({ onTerminal }) {
   return (
     <footer className="border-t border-dashed border-line-strong">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-        <p className="font-hand text-2xl leading-snug text-ink sm:text-3xl">
-          Make it fast. Make it honest. <span className="text-blue">Make it ship.</span>
-        </p>
-        <p className="mt-1 font-hand text-xl text-muted">— {profile.firstName}</p>
+        <WriteOn
+          className="font-hand text-2xl leading-snug text-ink sm:text-3xl"
+          parts={[{ text: "Make it fast. Make it honest." }, { text: "Make it ship.", className: "text-blue" }]}
+        />
+        <WriteOn className="mt-1 font-hand text-xl text-muted" start={2.2} parts={[{ text: `— ${profile.firstName}` }]} />
 
         <div className="mt-5 flex flex-col items-start sm:mt-8 justify-between gap-4 sm:flex-row sm:items-center">
           <p className="hud-label flex flex-wrap items-center gap-x-3 gap-y-1">

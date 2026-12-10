@@ -2,6 +2,8 @@ import { forwardRef, useId, useState } from "react";
 import { m } from "motion/react";
 import Badge from "../ui/Badge";
 import StatusChip from "./StatusChip";
+import Glare from "../alive/Glare";
+import useTilt from "../alive/useTilt";
 
 // One project as an index card pinned in the notebook: problem → solution,
 // the tech used, links, a red-pen margin note, and "Read more" for details.
@@ -10,6 +12,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project: p, index, onOpen 
   const [more, setMore] = useState(false);
   const moreId = useId();
   const TEASER_TECH = 4;
+  const tiltHandlers = useTilt();
   const tilt = index % 3 === 0 ? "tilt-l" : index % 3 === 2 ? "tilt-r" : "";
   return (
     <m.li
@@ -19,9 +22,11 @@ const ProjectCard = forwardRef(function ProjectCard({ project: p, index, onOpen 
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.3 }}
-      className={`card lift rise deck-card ${tilt} ${p.featured ? "tape" : ""} relative has-halftone flex flex-col p-5 pt-6`}
+      {...tiltHandlers}
+      className={`card lift tilt3d rise deck-card ${tilt} ${p.featured ? "tape" : ""} relative has-halftone flex flex-col p-5 pt-6`}
     >
       <span aria-hidden="true" className="halftone" />
+      <Glare />
       <div className="flex items-center justify-between gap-3">
         <span className="hud-label">#{String(index + 1).padStart(2, "0")} · {p.year}</span>
         <StatusChip status={p.status} />

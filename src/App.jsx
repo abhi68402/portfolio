@@ -15,6 +15,9 @@ import Starfield from "./components/notebook/Starfield";
 import Lamp from "./components/fun/Lamp";
 import Rocket from "./components/fun/Rocket";
 import { useVisitorReactions } from "./components/fun/useVisitorReactions";
+import InkBurst from "./components/alive/InkBurst";
+import TapeMarquee from "./components/alive/TapeMarquee";
+import MarginPen from "./components/alive/MarginPen";
 import RecruiterView from "./components/sections/RecruiterView";
 import { useRecruiter } from "./hooks/useRecruiter";
 
@@ -60,10 +63,12 @@ export default function App() {
         ) : (
           <>
             <Lamp />
+            <MarginPen />
             <main id="main">
               <Hero />
               <About />
               <Skills />
+              <TapeMarquee />
               <Projects />
               <Transmissions />
               <Experience />
@@ -76,6 +81,7 @@ export default function App() {
         )}
 
         <Toasts />
+        <InkBurst />
         <Suspense fallback={null}>
           <AnimatePresence>
             {terminalOpen && <Terminal key="term" initial={terminalInput} onClose={closeTerminal} onGame={() => {}} />}

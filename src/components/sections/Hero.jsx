@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { m, useReducedMotion } from "motion/react";
 import { profile } from "../../data/content";
 import { scrollToSection } from "../../hooks/scrollTo";
@@ -9,18 +9,24 @@ import Button from "../ui/Button";
 import Photo from "../ui/Photo";
 import HeroTiles from "./HeroTiles";
 import NowPanel from "./NowPanel";
+import Stickers from "../alive/Stickers";
+import { Letters, useProximityWeight } from "../alive/ProximityName";
 
 // LOG ENTRY 01 · Mission brief. Everything a recruiter needs is on this first
 // screen: name, roles, one-liner, resume, projects. Then three small toys.
 export default function Hero() {
+  const heroRef = useRef(null);
+  const nameRef = useProximityWeight();
   return (
-    <section id="hero" aria-labelledby="hero-title" className="relative">
+    <section ref={heroRef} id="hero" aria-labelledby="hero-title" className="relative">
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-8 pt-16 sm:px-6 sm:pt-20 lg:min-h-[calc(100svh-12rem)] lg:grid-cols-[1.3fr_1fr] lg:pt-16">
         <div>
           <Greeting />
 
-          <h1 id="hero-title" className="mt-5 font-serif text-[clamp(3rem,8.5vw,6.2rem)] font-semibold leading-[0.98] tracking-tight">
-            {profile.firstName} <Highlight>{profile.lastName}</Highlight>
+          {/* Letters thicken near the cursor (alive/ProximityName.jsx); the label keeps the name whole for screen readers */}
+          <h1 ref={nameRef} id="hero-title" aria-label={profile.name} className="mt-5 font-serif text-[clamp(3rem,8.5vw,6.2rem)] font-semibold leading-[0.98] tracking-tight">
+            <span aria-hidden="true"><Letters text={profile.firstName} /></span>{" "}
+            <Highlight><span aria-hidden="true"><Letters text={profile.lastName} start={profile.firstName.length} /></span></Highlight>
           </h1>
 
           <RoleLine />
@@ -28,13 +34,13 @@ export default function Hero() {
 
           {/* Phones: one row of three equal buttons with shorter labels. sm and up: the original layout. */}
           <div className="mt-8 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-4">
-            <Button className="btn-hero" href={profile.resume} download target="_blank" rel="noopener noreferrer" icon="download">
+            <Button data-magnetic className="btn-hero" href={profile.resume} download target="_blank" rel="noopener noreferrer" icon="download">
               <span className="sm:hidden">Resume</span><span className="hidden sm:inline">Download resume</span>
             </Button>
-            <Button className="btn-hero" variant="ghost" href="#projects" icon="arrow" onClick={(e) => { e.preventDefault(); scrollToSection("projects"); }}>
+            <Button data-magnetic className="btn-hero" variant="ghost" href="#projects" icon="arrow" onClick={(e) => { e.preventDefault(); scrollToSection("projects"); }}>
               <span className="sm:hidden">Projects</span><span className="hidden sm:inline">See projects</span>
             </Button>
-            <Button className="btn-hero" variant="ghost" href="#contact" icon="mail" onClick={(e) => { e.preventDefault(); scrollToSection("contact"); }}>
+            <Button data-magnetic className="btn-hero" variant="ghost" href="#contact" icon="mail" onClick={(e) => { e.preventDefault(); scrollToSection("contact"); }}>
               Say hi
             </Button>
           </div>
@@ -46,7 +52,7 @@ export default function Hero() {
           </p>
         </div>
 
-        <Polaroid />
+        <Polaroid constraints={heroRef} />
       </div>
 
       <HeroTiles />
@@ -102,7 +108,7 @@ function RoleLine() {
 }
 
 // The photo as a taped polaroid, with space doodles and a margin note around it
-function Polaroid() {
+function Polaroid({ constraints }) {
   return (
     <div className="ht-hover relative mx-auto w-full max-w-[380px]">
       <span aria-hidden="true" className="halftone halftone--plate is-yellow" />
@@ -123,6 +129,7 @@ function Polaroid() {
         <figcaption className="mt-3 text-center font-hand text-2xl text-ink">class of 2026 · ready for what's next</figcaption>
       </m.figure>
       <MarginNote arrow="left" className="absolute -bottom-12 right-2 text-2xl">that's me!</MarginNote>
+      <Stickers constraints={constraints} />
     </div>
   );
 }
