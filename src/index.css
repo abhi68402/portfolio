@@ -438,29 +438,6 @@ body {
 @keyframes ink-in { from { font-weight: 200; translate: 0 0.06em; } to { font-weight: 600; translate: 0 0; } }
 .ink-letter { animation: ink-in 0.9s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 45ms + 120ms); }
 
-/* Draggable sticker on the hero polaroid (Stickers.jsx) */
-.sticker {
-  cursor: grab;
-  filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)
-          drop-shadow(0 6px 7px rgb(20 30 60 / 0.28));
-  -webkit-tap-highlight-color: transparent;
-}
-.sticker:active { cursor: grabbing; }
-[data-theme="dark"] .sticker {
-  filter: drop-shadow(1.5px 0 0 #e9edf6) drop-shadow(-1.5px 0 0 #e9edf6) drop-shadow(0 1.5px 0 #e9edf6) drop-shadow(0 -1.5px 0 #e9edf6)
-          drop-shadow(0 8px 10px rgb(0 0 0 / 0.55));
-}
-@property --holo { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.holo-star {
-  position: relative;
-  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-  background:
-    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.85), transparent 45%),
-    conic-gradient(from var(--holo), #ffd6e8, #c7f0ff, #d9ffcf, #fff3b0, #ffd1f7, #c9d4ff, #ffd6e8);
-  transition: --holo 1.2s cubic-bezier(.2,.8,.2,1);
-}
-.sticker:hover .holo-star, .sticker:active .holo-star { --holo: 200deg; }
-
 /* Cards that lean toward the cursor (useTilt.js), with a lamp spot + ink rim */
 .glare, .glare-rim { display: none; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { m, useReducedMotion } from "motion/react";
 import { profile } from "../../data/content";
 import { scrollToSection } from "../../hooks/scrollTo";
@@ -9,16 +9,14 @@ import Button from "../ui/Button";
 import Photo from "../ui/Photo";
 import HeroTiles from "./HeroTiles";
 import NowPanel from "./NowPanel";
-import Stickers from "../alive/Stickers";
 import { Letters, useProximityWeight } from "../alive/ProximityName";
 
 // LOG ENTRY 01 · Mission brief. Everything a recruiter needs is on this first
 // screen: name, roles, one-liner, resume, projects. Then three small toys.
 export default function Hero() {
-  const heroRef = useRef(null);
   const nameRef = useProximityWeight();
   return (
-    <section ref={heroRef} id="hero" aria-labelledby="hero-title" className="relative">
+    <section id="hero" aria-labelledby="hero-title" className="relative">
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-8 pt-16 sm:px-6 sm:pt-20 lg:min-h-[calc(100svh-12rem)] lg:grid-cols-[1.3fr_1fr] lg:pt-16">
         <div>
           <Greeting />
@@ -52,7 +50,7 @@ export default function Hero() {
           </p>
         </div>
 
-        <Polaroid constraints={heroRef} />
+        <Polaroid />
       </div>
 
       <HeroTiles />
@@ -108,7 +106,7 @@ function RoleLine() {
 }
 
 // The photo as a taped polaroid, with space doodles and a margin note around it
-function Polaroid({ constraints }) {
+function Polaroid() {
   return (
     <div className="ht-hover relative mx-auto w-full max-w-[380px]">
       <span aria-hidden="true" className="halftone halftone--plate is-yellow" />
@@ -129,7 +127,6 @@ function Polaroid({ constraints }) {
         <figcaption className="mt-3 text-center font-hand text-2xl text-ink">class of 2026 · ready for what's next</figcaption>
       </m.figure>
       <MarginNote arrow="left" className="absolute -bottom-12 right-2 text-2xl">that's me!</MarginNote>
-      <Stickers constraints={constraints} />
     </div>
   );
 }

@@ -174,7 +174,6 @@ Ideas borrowed from copy-paste UI libraries, redrawn in the notebook's own ink, 
 | Effect | Where | Inspired by |
 | --- | --- | --- |
 | Name letters soak up ink on load, then thicken near the cursor | Hero heading | Fancy Components, Variable Font & Cursor |
-| A draggable holographic "100% human made" star sticker | On the hero photo | Fancy Components, Drag Elements |
 | HUD labels decode out of random characters | Every "Log entry" label | Magic UI, Hyper Text |
 | Cards lean toward the cursor with a lamp spot and ink rim | Project cards, hero tiles | Aceternity, 3D Card; Magic UI, Magic Card |
 | Ink stars flick off a pressed button | Every `.btn` | Magic UI, Cool Mode |
