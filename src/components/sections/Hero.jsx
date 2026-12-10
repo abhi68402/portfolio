@@ -32,13 +32,13 @@ export default function Hero() {
 
           {/* Phones: one row of three equal buttons with shorter labels. sm and up: the original layout. */}
           <div className="mt-8 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-4">
-            <Button data-magnetic className="btn-hero" href={profile.resume} download target="_blank" rel="noopener noreferrer" icon="download">
+            <Button className="btn-hero" href={profile.resume} download target="_blank" rel="noopener noreferrer" icon="download">
               <span className="sm:hidden">Resume</span><span className="hidden sm:inline">Download resume</span>
             </Button>
-            <Button data-magnetic className="btn-hero" variant="ghost" href="#projects" icon="arrow" onClick={(e) => { e.preventDefault(); scrollToSection("projects"); }}>
+            <Button className="btn-hero" variant="ghost" href="#projects" icon="arrow" onClick={(e) => { e.preventDefault(); scrollToSection("projects"); }}>
               <span className="sm:hidden">Projects</span><span className="hidden sm:inline">See projects</span>
             </Button>
-            <Button data-magnetic className="btn-hero" variant="ghost" href="#contact" icon="mail" onClick={(e) => { e.preventDefault(); scrollToSection("contact"); }}>
+            <Button className="btn-hero" variant="ghost" href="#contact" icon="mail" onClick={(e) => { e.preventDefault(); scrollToSection("contact"); }}>
               Say hi
             </Button>
           </div>

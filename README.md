@@ -173,9 +173,6 @@ Ideas borrowed from copy-paste UI libraries, redrawn in the notebook's own ink, 
 | --- | --- | --- |
 | Name letters soak up ink on load, then thicken near the cursor | Hero heading | Fancy Components, Variable Font & Cursor |
 | HUD labels decode out of random characters | Every "Log entry" label | Magic UI, Hyper Text |
-| Cards lean toward the cursor with a lamp spot and ink rim | Project cards, hero tiles | Aceternity, 3D Card; Magic UI, Magic Card |
-| Ink stars flick off a pressed button | Every `.btn` | Magic UI, Cool Mode |
-| Hero buttons lean toward a nearby cursor | Hero buttons | Hover.dev / Fancy Components, magnetic buttons |
 | A pen inks the red margin line as you read | Wide screens (1280px+) | Aceternity, Tracing Beam |
 | The footer sign-off writes itself in, word by word | Footer | Aceternity / Magic UI text reveal |
 

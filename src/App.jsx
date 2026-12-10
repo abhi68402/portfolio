@@ -14,7 +14,6 @@ import Starfield from "./components/notebook/Starfield";
 import Lamp from "./components/fun/Lamp";
 import Rocket from "./components/fun/Rocket";
 import { useVisitorReactions } from "./components/fun/useVisitorReactions";
-import InkBurst from "./components/alive/InkBurst";
 import MarginPen from "./components/alive/MarginPen";
 import RecruiterView from "./components/sections/RecruiterView";
 import { useRecruiter } from "./hooks/useRecruiter";
@@ -53,7 +52,6 @@ export default function App() {
         )}
 
         <Toasts />
-        <InkBurst />
       </LazyMotion>
     </MotionConfig>
   );
