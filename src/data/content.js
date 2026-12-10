@@ -109,8 +109,6 @@ export const stats = [
   { value: 1, suffix: " OS", label: "kernel written from scratch · Sigrun" },
 ];
 
-// Short skill names (used in the terminal).
-export const gameSkills = ["Python", "React", "Java", "JS", "SQL", "C", "Keras", "PyTorch", "ESP32", "Git", "MongoDB", "Tailwind", "three.js", "Pandas", "Linux"];
 
 export const projectFilters = [
   { id: "all", label: "All" },

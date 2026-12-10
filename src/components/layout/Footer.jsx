@@ -2,8 +2,7 @@ import { profile } from "../../data/content";
 import WriteOn from "../alive/WriteOn";
 
 // Bottom of the notebook: a handwritten sign-off, a version label that links
-// to the site's earlier versions on GitHub, and the tiny
-// ">_" button that is the hidden way into the terminal.
+// to the site's earlier versions on GitHub, and the curl business card.
 const VERSION = "v6 · notebook, now alive";
 
 // `curl -sL abhinavdev.site` prints a business card (vercel.json sends terminals to /card.txt).
@@ -15,7 +14,7 @@ async function copyCurl() {
   } catch { /* clipboard blocked: the command is right there to select */ }
 }
 
-export default function Footer({ onTerminal }) {
+export default function Footer() {
   return (
     <footer className="border-t border-dashed border-line-strong">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
@@ -45,19 +44,6 @@ export default function Footer({ onTerminal }) {
             </span>
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <p className="hud-label flex items-center gap-2">
-              <span>
-                psst… press <kbd className="rounded border border-line-strong px-1.5 py-0.5 text-accent">`</kbd> for the secret terminal
-              </span>
-              <button
-                type="button"
-                onClick={onTerminal}
-                aria-label="Open terminal mode"
-                className="rounded border border-transparent px-1.5 py-0.5 text-muted opacity-60 transition hover:border-line-strong hover:text-accent hover:opacity-100"
-              >
-                &gt;_
-              </button>
-            </p>
             <p className="hud-label">
               or from your own terminal:{" "}
               <button

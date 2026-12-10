@@ -82,7 +82,7 @@ public/                    files served as-is: photos, resume, og-image, favicon
 scripts/optimize-images.mjs  crops + compresses photos, builds og-image.jpg
 src/
   main.jsx                 starts the app, loads fonts and CSS
-  App.jsx                  page order; loads the terminal; backtick shortcut
+  App.jsx                  page order
   index.css                paper/ink colour tokens (light + night), cards, buttons, highlighter, doodle animation
   data/content.js          ALL your text and data
   hooks/                   active section, safe localStorage, scrolling
@@ -93,7 +93,6 @@ src/
     skills/                (skills now live in sections/Skills.jsx + data/proof.js)
     projects/              index-card ProjectCard, filters, details modal
     fun/                   Toasts, Konami Rocket, useVisitorReactions
-    terminal/              commands.js (what each command prints) + Terminal.jsx
     ui/                    Button, Badge, Modal, Photo
 ```
 
@@ -117,7 +116,6 @@ src/
 
 ### Easter eggs
 
-- Press `` ` `` anywhere (or click `>_` in the footer) for the terminal. Try `help`, then the hidden ones: `sudo hire harshit`, `goto projects`, `hello`, `launch`.
 - The Konami code (↑↑↓↓←→←→BA) launches a doodle rocket.
 - Switch tabs and the title waves at you; returning visitors get a welcome back.
 

@@ -148,7 +148,7 @@ function cardTxt(c) {
     row(`${A.d}github${A.r}    ${host(profile.links.github)}`),
     row(`${A.d}linkedin${A.r}  ${host(profile.links.linkedin)}`),
     row(`${A.d}resume${A.r}    ${host(SITE)}${profile.resume}`),
-    row(`${A.d}web${A.r}       ${host(SITE)}  ${A.d}(press \` there for a terminal)${A.r}`),
+    row(`${A.d}web${A.r}       ${host(SITE)}`),
     row(),
     row(`${A.d}Opened in a terminal? You're my kind of person. Say hi.${A.r}`),
     `  ${A.d}╰${"─".repeat(W)}╯${A.r}`,

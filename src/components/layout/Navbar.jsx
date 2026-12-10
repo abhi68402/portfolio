@@ -8,7 +8,7 @@ import { useTheme } from "../../hooks/useTheme";
 const ids = sections.map((s) => s.id);
 
 // Sticky top bar. Highlights the section you're reading; collapses into a menu on phones.
-export default function Navbar({ onAsk, recruiter = false, onRecruiter }) {
+export default function Navbar({ recruiter = false, onRecruiter }) {
   const active = useActiveSection(ids);
   const [open, setOpen] = useState(false);
   const { theme, toggle } = useTheme();
@@ -65,14 +65,6 @@ export default function Navbar({ onAsk, recruiter = false, onRecruiter }) {
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" /></svg>
             <span className="whitespace-nowrap max-[400px]:sr-only">Recruiter<span className="max-sm:hidden lg:max-xl:hidden"> mode</span></span>
-          </button>
-          <button
-            type="button"
-            onClick={onAsk}
-            title="Ask my portfolio a question"
-            className="flex h-9 items-center gap-1.5 rounded-lg border-2 border-line-strong px-2.5 font-mono text-xs font-semibold text-muted transition hover:border-ink hover:text-ink"
-          >
-            <span aria-hidden="true" className="text-accent">&gt;_</span> Ask
           </button>
           <button
             type="button"
