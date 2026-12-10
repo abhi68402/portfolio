@@ -109,7 +109,7 @@ src/
 - Hero tiles: **Now building** progress, **By the numbers** (real figures that count up), and **My local time** (a sun or moon crosses a little sky as the day passes in India, with what I'm probably doing and how far ahead or behind the visitor is; time zone is `profile.timezone`).
 - **Pet the dog** in About (hearts + a pet counter).
 - **Toolkit:** click a skill marked ↗ to see the project that proves it.
-- **Polish:** cards you hover come forward while the rest fade back, a soft desk-lamp glow follows the cursor, buttons have a springy feel, the email copy button morphs to "Copied", and the footer links to every earlier version of the site.
+- **Polish:** cards you hover come forward while the rest fade back, buttons have a springy feel, the email copy button morphs to "Copied", and the footer links to every earlier version of the site.
 - **Flight record:** a little rocket climbs the dashed flight path as you scroll.
 - **Contact:** sending folds your note into a paper plane.
 - **Badges** spin when you hover them.
@@ -171,12 +171,10 @@ Ideas borrowed from copy-paste UI libraries, redrawn in the notebook's own ink, 
 
 | Effect | Where | Inspired by |
 | --- | --- | --- |
-| Name letters soak up ink on load, then thicken near the cursor | Hero heading | Fancy Components, Variable Font & Cursor |
 | HUD labels decode out of random characters | Every "Log entry" label | Magic UI, Hyper Text |
-| A pen inks the red margin line as you read | Wide screens (1280px+) | Aceternity, Tracing Beam |
 | The footer sign-off writes itself in, word by word | Footer | Aceternity / Magic UI text reveal |
 
-Cursor effects run only with a mouse or trackpad. With "reduce motion" turned on, all of them stay still and the text shows straight away.
+With "reduce motion" turned on, all of them stay still and the text shows straight away.
 
 ---
 

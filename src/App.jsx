@@ -11,10 +11,8 @@ import Certifications from "./components/sections/Certifications";
 import Contact from "./components/sections/Contact";
 import Toasts from "./components/fun/Toasts";
 import Starfield from "./components/notebook/Starfield";
-import Lamp from "./components/fun/Lamp";
 import Rocket from "./components/fun/Rocket";
 import { useVisitorReactions } from "./components/fun/useVisitorReactions";
-import MarginPen from "./components/alive/MarginPen";
 import RecruiterView from "./components/sections/RecruiterView";
 import { useRecruiter } from "./hooks/useRecruiter";
 
@@ -34,8 +32,6 @@ export default function App() {
           <RecruiterView onExit={() => setRecruiter(false)} />
         ) : (
           <>
-            <Lamp />
-            <MarginPen />
             <main id="main">
               <Hero />
               <About />

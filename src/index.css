@@ -190,7 +190,6 @@ body {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-
 /* ── Scroll effects (CSS scroll-driven animations; browsers without support
    simply show everything still) ────────────────────────────────────────── */
 @keyframes drift { from { translate: 0 60px; rotate: -12deg; } to { translate: 0 -60px; rotate: 12deg; } }
@@ -263,15 +262,6 @@ body {
 .lift { transition-timing-function: cubic-bezier(.34, 1.56, .64, 1); transition-duration: 0.35s; }
 .btn { transition-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
 .btn:active { transform: translate(2px, 2px) scale(0.97); }
-/* Desk lamp: a soft glow that follows the cursor (see fun/Lamp.jsx) */
-.lamp {
-  position: fixed; inset: 0; z-index: 30; pointer-events: none;
-  background: radial-gradient(520px circle at var(--lx, -999px) var(--ly, -999px), rgb(255 196 80 / 0.10), transparent 70%);
-  transition: opacity 0.4s;
-}
-[data-theme="dark"] .lamp { background: radial-gradient(560px circle at var(--lx, -999px) var(--ly, -999px), rgb(154 184 255 / 0.07), transparent 70%); }
-@media (hover: none), (prefers-reduced-motion: reduce) { .lamp { display: none; } }
-
 
 /* About: pile of taped project polaroids. Clicking (or Next) flips the top
    card to the back so the next project comes forward, always at full size. */
@@ -421,7 +411,7 @@ body {
 
 /* Recruiter mode prints as a one-page résumé */
 @media print {
-  header.sticky, .starfield, .lamp, nav { display: none !important; }
+  header.sticky, .starfield, nav { display: none !important; }
   html, body { background: #fff !important; color: #000; }
   .recruiter .card { box-shadow: none; border-color: #ccc; break-inside: avoid; }
   html:has(.recruiter) { font-size: 12px; } /* rem-based sizes shrink so the page fits on one sheet */
@@ -432,36 +422,10 @@ body {
    pasted in as-is. Components live in src/components/alive/. Everything here
    stops for prefers-reduced-motion (see the block at the end).             */
 
-/* Hero name: letters soak up ink on load (Fancy Components-style variable
-   font). JS then swells letters near the cursor (ProximityName.jsx). */
-.ink-letter { display: inline-block; transition: font-weight 0.35s cubic-bezier(.2,.8,.2,1); }
-@keyframes ink-in { from { font-weight: 200; translate: 0 0.06em; } to { font-weight: 600; translate: 0 0; } }
-.ink-letter { animation: ink-in 0.9s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 45ms + 120ms); }
-
-/* Margin pen (MarginPen.jsx): inks the red margin line as you scroll (xl) */
-.margin-pen { display: none; }
-@supports (animation-timeline: scroll()) {
-  @media (min-width: 1280px) {
-    .margin-pen { display: block; position: fixed; top: 4rem; bottom: 0; left: 56px; width: 0; z-index: 1; pointer-events: none; }
-    .margin-pen-ink {
-      position: absolute; top: 0; left: -0.5px; width: 2.5px; height: 100%; border-radius: 2px;
-      background: linear-gradient(to bottom, color-mix(in srgb, var(--blue) 40%, transparent), var(--blue));
-      transform-origin: top; scale: 1 0;
-      animation: pen-ink linear both; animation-timeline: scroll(root);
-    }
-    .margin-pen-track { position: absolute; inset: 0; animation: pen-nib linear both; animation-timeline: scroll(root); }
-    .margin-pen-nib { position: absolute; top: 0; left: -7px; translate: 0 -92%; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.15)); }
-  }
-}
-@keyframes pen-ink { to { scale: 1 1; } }
-@keyframes pen-nib { from { translate: 0 0; } to { translate: 0 100%; } }
-
 /* Handwriting that writes itself in (WriteOn.jsx) */
 .write-word { display: inline-block; clip-path: inset(-20% 100% -30% -4%); }
 .write-on.on .write-word { clip-path: inset(-20% -4% -30% -4%); transition: clip-path var(--d) linear var(--t); }
 
 @media (prefers-reduced-motion: reduce) {
-  .ink-letter { animation: none !important; }
   .write-word { clip-path: none !important; }
-  .margin-pen { display: none !important; }
 }
