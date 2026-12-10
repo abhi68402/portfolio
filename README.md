@@ -167,6 +167,24 @@ Until it is set, the Vyu channel shows the launch figure (about 2,700 visitors i
 
 ---
 
+## Alive effects (v6)
+
+Ideas borrowed from copy-paste UI libraries, redrawn in the notebook's own ink, paper and tape (no new dependencies; code in `src/components/alive/`):
+
+| Effect | Where | Inspired by |
+| --- | --- | --- |
+| Name letters soak up ink on load, then thicken near the cursor | Hero heading | Fancy Components, Variable Font & Cursor |
+| HUD labels decode out of random characters | Every "Log entry" label | Magic UI, Hyper Text |
+| Cards lean toward the cursor with a lamp spot and ink rim | Project cards, hero tiles | Aceternity, 3D Card; Magic UI, Magic Card |
+| Ink stars flick off a pressed button | Every `.btn` | Magic UI, Cool Mode |
+| Hero buttons lean toward a nearby cursor | Hero buttons | Hover.dev / Fancy Components, magnetic buttons |
+| A pen inks the red margin line as you read | Wide screens (1280px+) | Aceternity, Tracing Beam |
+| The footer sign-off writes itself in, word by word | Footer | Aceternity / Magic UI text reveal |
+
+Cursor effects run only with a mouse or trackpad. With "reduce motion" turned on, all of them stay still and the text shows straight away.
+
+---
+
 ## 5. Quality notes
 
 - Everything a recruiter needs is plain, high-contrast text on solid paper; the doodles are decoration in the margins.

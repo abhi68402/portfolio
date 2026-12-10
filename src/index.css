@@ -426,3 +426,82 @@ body {
   .recruiter .card { box-shadow: none; border-color: #ccc; break-inside: avoid; }
   html:has(.recruiter) { font-size: 12px; } /* rem-based sizes shrink so the page fits on one sheet */
 }
+
+/* ── Alive (v6): effects adapted from copy-paste UI libraries ───────────────
+   Each one is redrawn in the notebook's own ink, paper and tape rather than
+   pasted in as-is. Components live in src/components/alive/. Everything here
+   stops for prefers-reduced-motion (see the block at the end).             */
+
+/* Hero name: letters soak up ink on load (Fancy Components-style variable
+   font). JS then swells letters near the cursor (ProximityName.jsx). */
+.ink-letter { display: inline-block; transition: font-weight 0.35s cubic-bezier(.2,.8,.2,1); }
+@keyframes ink-in { from { font-weight: 200; translate: 0 0.06em; } to { font-weight: 600; translate: 0 0; } }
+.ink-letter { animation: ink-in 0.9s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 45ms + 120ms); }
+
+/* Cards that lean toward the cursor (useTilt.js), with a lamp spot + ink rim */
+.glare, .glare-rim { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tilt-stage { perspective: 1400px; }
+  .tilt3d { transition: rotate 0.6s cubic-bezier(.34, 1.56, .64, 1), transform 0.35s cubic-bezier(.34, 1.56, .64, 1), box-shadow 0.35s, filter 0.3s; }
+  .tilt3d[data-tilting] { transition: rotate 0.12s linear, transform 0.35s cubic-bezier(.34, 1.56, .64, 1), box-shadow 0.35s, filter 0.3s; }
+  .glare, .glare-rim {
+    display: block; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    opacity: 0; transition: opacity 0.35s;
+  }
+  .glare { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(255 205 90 / 0.16), transparent 60%); }
+  [data-theme="dark"] .glare { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(154 184 255 / 0.1), transparent 60%); }
+  .glare-rim {
+    inset: -1px; padding: 1.5px;
+    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), var(--blue), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .tilt3d[data-tilting] > .glare, .tilt3d[data-tilting] > .glare-rim { opacity: 1; }
+}
+
+/* Ink burst on button press (InkBurst.jsx) */
+.ink-burst { position: fixed; z-index: 70; width: 0; height: 0; pointer-events: none; }
+.ink-burst > span {
+  position: absolute; left: 0; top: 0; font-size: var(--size); line-height: 1;
+  translate: -50% -50%;
+  animation: ink-fly 0.8s cubic-bezier(.15,.7,.3,1) forwards;
+}
+@keyframes ink-fly {
+  0% { transform: translate(0, 0) scale(0.3) rotate(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 26px)) scale(1) rotate(var(--rot)); opacity: 0; }
+}
+/* Magnetic hero buttons: the pull rides on `translate`, so the ink-pen hover
+   and press (on `transform`) still work on top of it. */
+.btn[data-magnetic] { transition: transform 0.12s, box-shadow 0.12s, background-color 0.2s, translate 0.45s cubic-bezier(.34, 1.56, .64, 1); }
+
+/* Margin pen (MarginPen.jsx): inks the red margin line as you scroll (xl) */
+.margin-pen { display: none; }
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 1280px) {
+    .margin-pen { display: block; position: fixed; top: 4rem; bottom: 0; left: 56px; width: 0; z-index: 1; pointer-events: none; }
+    .margin-pen-ink {
+      position: absolute; top: 0; left: -0.5px; width: 2.5px; height: 100%; border-radius: 2px;
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--blue) 40%, transparent), var(--blue));
+      transform-origin: top; scale: 1 0;
+      animation: pen-ink linear both; animation-timeline: scroll(root);
+    }
+    .margin-pen-track { position: absolute; inset: 0; animation: pen-nib linear both; animation-timeline: scroll(root); }
+    .margin-pen-nib { position: absolute; top: 0; left: -7px; translate: 0 -92%; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.15)); }
+  }
+}
+@keyframes pen-ink { to { scale: 1 1; } }
+@keyframes pen-nib { from { translate: 0 0; } to { translate: 0 100%; } }
+
+/* Handwriting that writes itself in (WriteOn.jsx) */
+.write-word { display: inline-block; clip-path: inset(-20% 100% -30% -4%); }
+.write-on.on .write-word { clip-path: inset(-20% -4% -30% -4%); transition: clip-path var(--d) linear var(--t); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-letter { animation: none !important; }
+  .write-word { clip-path: none !important; }
+  .margin-pen { display: none !important; }
+}
+/* project cards make their direct children position: relative (halftone);
+   the glare layers must stay absolute on top of that */
+.tilt3d > .glare, .tilt3d > .glare-rim { position: absolute; }
