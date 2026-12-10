@@ -174,16 +174,15 @@ Ideas borrowed from copy-paste UI libraries, redrawn in the notebook's own ink, 
 | Effect | Where | Inspired by |
 | --- | --- | --- |
 | Name letters soak up ink on load, then thicken near the cursor | Hero heading | Fancy Components, Variable Font & Cursor |
-| Draggable stickers ("hire me?" stamp with turning text, holographic "100% human made" star, street-dog paw) | Around the hero photo | Fancy Components, Drag Elements; Magic UI, circling text |
+| A draggable holographic "100% human made" star sticker | On the hero photo | Fancy Components, Drag Elements |
 | HUD labels decode out of random characters | Every "Log entry" label | Magic UI, Hyper Text |
 | Cards lean toward the cursor with a lamp spot and ink rim | Project cards, hero tiles | Aceternity, 3D Card; Magic UI, Magic Card |
 | Ink stars flick off a pressed button | Every `.btn` | Magic UI, Cool Mode |
 | Hero buttons lean toward a nearby cursor | Hero buttons | Hover.dev / Fancy Components, magnetic buttons |
-| Two crossed masking-tape strips that speed up (and reverse) with your scroll | Between Toolkit and Projects | Magic UI, Marquee and Scroll Based Velocity |
 | A pen inks the red margin line as you read | Wide screens (1280px+) | Aceternity, Tracing Beam |
 | The footer sign-off writes itself in, word by word | Footer | Aceternity / Magic UI text reveal |
 
-Cursor effects run only with a mouse or trackpad. With "reduce motion" turned on, all of them stay still and the text shows straight away. The tape text is built from `content.js`.
+Cursor effects run only with a mouse or trackpad. With "reduce motion" turned on, all of them stay still and the text shows straight away.
 
 ---
 

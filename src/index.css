@@ -26,8 +26,6 @@
   --tape-2: rgb(143 176 255 / 0.6);
   --shadow: 20 30 60;
   --margin-line: rgb(212 71 63 / 0.28);
-  --tape-a: #f8db86;       /* marquee tapes: solid so the crossing reads cleanly */
-  --tape-b: #bccbf3;
   color-scheme: light;
 }
 
@@ -47,8 +45,6 @@
   --tape-2: rgb(143 176 255 / 0.35);
   --shadow: 0 0 0;
   --margin-line: rgb(255 138 122 / 0.14);
-  --tape-a: #4a4128;
-  --tape-b: #27345e;
   color-scheme: dark;
 }
 
@@ -442,7 +438,7 @@ body {
 @keyframes ink-in { from { font-weight: 200; translate: 0 0.06em; } to { font-weight: 600; translate: 0 0; } }
 .ink-letter { animation: ink-in 0.9s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 45ms + 120ms); }
 
-/* Draggable stickers around the hero polaroid (Stickers.jsx) */
+/* Draggable sticker on the hero polaroid (Stickers.jsx) */
 .sticker {
   cursor: grab;
   filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)
@@ -454,8 +450,6 @@ body {
   filter: drop-shadow(1.5px 0 0 #e9edf6) drop-shadow(-1.5px 0 0 #e9edf6) drop-shadow(0 1.5px 0 #e9edf6) drop-shadow(0 -1.5px 0 #e9edf6)
           drop-shadow(0 8px 10px rgb(0 0 0 / 0.55));
 }
-.stamp-spin { transform-origin: 60px 60px; animation: spin 22s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
 @property --holo { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .holo-star {
   position: relative;
@@ -504,39 +498,6 @@ body {
    and press (on `transform`) still work on top of it. */
 .btn[data-magnetic] { transition: transform 0.12s, box-shadow 0.12s, background-color 0.2s, translate 0.45s cubic-bezier(.34, 1.56, .64, 1); }
 
-/* Masking-tape marquee (TapeMarquee.jsx): two strips crossed in an X */
-.tape-cross { position: relative; height: 8.5rem; margin-block: 0.5rem; overflow: hidden; pointer-events: none; }
-@media (min-width: 768px) { .tape-cross { height: 10rem; } }
-.tape-strip {
-  position: absolute; left: -5%; width: 110%; top: 50%;
-  padding: 0.55rem 0;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
-  overflow: hidden;
-}
-.tape-strip::before {   /* paper fibres in the tape */
-  content: ""; position: absolute; inset: 0;
-  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.12) 0 2px, transparent 2px 7px);
-  pointer-events: none;
-}
-.tape-a { background: var(--tape-a); translate: 0 -50%; rotate: -3.2deg; }
-.tape-b { background: var(--tape-b); translate: 0 -50%; rotate: 2.6deg; }
-/* phones: the page is too narrow for an X, so the tapes sit one above the other */
-@media (max-width: 767.98px) {
-  .tape-a { top: 32%; rotate: -2.2deg; }
-  .tape-b { top: 70%; rotate: 1.6deg; }
-}
-.tape-track { display: flex; width: max-content; animation: tape-slide 70s linear infinite; }
-.tape-b .tape-track { animation-name: tape-slide-rev; animation-duration: 85s; }
-.is-paused .tape-track { animation-play-state: paused; }
-@keyframes tape-slide { to { transform: translateX(-50%); } }
-@keyframes tape-slide-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-.tape-row { display: flex; flex-shrink: 0; }
-.tape-item { display: inline-flex; align-items: center; white-space: nowrap; color: var(--ink); }
-.tape-a .tape-item { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-.tape-b .tape-item { font-family: var(--font-hand); font-size: 1.45rem; font-weight: 600; line-height: 1; }
-.tape-sep { margin-inline: 1.1rem; color: var(--red); }
-.tape-a .tape-sep { color: var(--blue); }
-
 /* Margin pen (MarginPen.jsx): inks the red margin line as you scroll (xl) */
 .margin-pen { display: none; }
 @supports (animation-timeline: scroll()) {
@@ -560,7 +521,7 @@ body {
 .write-on.on .write-word { clip-path: inset(-20% -4% -30% -4%); transition: clip-path var(--d) linear var(--t); }
 
 @media (prefers-reduced-motion: reduce) {
-  .ink-letter, .stamp-spin, .tape-track { animation: none !important; }
+  .ink-letter { animation: none !important; }
   .write-word { clip-path: none !important; }
   .margin-pen { display: none !important; }
 }
